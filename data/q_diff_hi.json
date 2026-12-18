@@ -1,0 +1,9 @@
+{
+  "path": "data/q_diff_hi.wav",
+  "prompt": "इस चार्ट में Q2 revenue, Q1 से कितनी ज़्यादा है?",
+  "language": "hi",
+  "sample_rate_hz": 16000,
+  "duration_s": 3.0,
+  "channels": 1,
+  "note": "Slice 0 placeholder tone. Slice 1 replaces this with a real Hindi recording."
+}

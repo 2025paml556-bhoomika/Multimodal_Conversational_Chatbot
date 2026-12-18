@@ -1,0 +1,11 @@
+{
+  "records": [
+    {
+      "record_id": "kpi-profit-q2",
+      "metric": "profit",
+      "period": "Q2",
+      "value": 40,
+      "unit": "INR"
+    }
+  ]
+}

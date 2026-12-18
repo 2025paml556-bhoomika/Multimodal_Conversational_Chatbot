@@ -1,0 +1,10 @@
+{
+  "chart_id": "chart_q1_q2",
+  "image": "data/chart_q1_q2.png",
+  "title": "Revenue",
+  "bars": [
+    {"name": "Q1 Revenue", "value": 120, "unit": "INR"},
+    {"name": "Q2 Revenue", "value": 150, "unit": "INR"}
+  ],
+  "not_on_chart": ["profit"]
+}
