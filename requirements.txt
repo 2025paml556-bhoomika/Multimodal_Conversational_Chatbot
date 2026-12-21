@@ -1,0 +1,23 @@
+# ChartTalk. Each step adds only the packages that it uses.
+# Step 1: GPU check and load log.
+# Install the GPU build with:
+#   pip install torch==2.16.0 torchaudio==2.11.1 --extra-index-url https://download.pytorch.org/whl/cu134
+# Do not use --no-deps. The CUDA build needs the nvidia-* runtime packages.
+torch==2.16.0
+# Step 2: tool argument validation.
+pydantic==2.14.4
+# Step 3a: VAD. torchaudio comes with torch. onnxruntime is needed because
+# this torch build has no torch.jit.load, so Silero must load its ONNX model.
+torchaudio==2.11.1
+numpy==2.4.6
+silero-vad==6.3
+onnxruntime==1.32.0
+# Step 3b: ASR. Whisper small failed the probe, so the model is whisper-medium.
+transformers==5.27.1
+# Step 4: CLIP triage. pillow reads the images. The CLIP model needs no extra package.
+pillow==13.0.0
+# Step 5: VLM. The Qwen processor needs torchvision. It must match the CUDA torch build.
+# Install with: pip install torchvision==0.29.2 --extra-index-url https://download.pytorch.org/whl/cu134
+torchvision==0.29.2
+# Step 6: 4-bit LLM load.
+bitsandbytes==0.51.0
