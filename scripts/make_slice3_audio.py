@@ -3,7 +3,7 @@
 The existing Hindi file stays as it is.
 
 - data/q_diff_en.wav: "How much higher is Q2 revenue than Q1 in this chart?"
-- data/q_diff_mix.wav: "क्यू 2 का रेवेन्यू, क्यू 1 से कितना higher hai?"
+- data/q_diff_mix.wav: "Q2 का revenue, Q1 से कितना higher hai?"
 
 Each JSON records the expected prompt, the expected number, and the expected tool.
 edge-tts returns MP3. ffmpeg converts each file to 16-bit mono WAV at 48 kHz,
@@ -34,8 +34,8 @@ SPEECH = {
         "voice": "en-IN-NeerjaNeural",
     },
     "q_diff_mix": {
-        "prompt": "क्यू 2 का रेवेन्यू, क्यू 1 से कितना higher hai?",
-        "spoken": "क्यू 2 का रेवेन्यू, क्यू 1 से कितना higher hai?",
+        "prompt": "Q2 का revenue, Q1 से कितना higher hai?",
+        "spoken": "Q2 का revenue, Q1 से कितना higher hai?",
         "language": "hi-en",
         "voice": "hi-IN-SwaraNeural",
     },

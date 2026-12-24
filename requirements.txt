@@ -12,7 +12,7 @@ torchaudio==2.11.1
 numpy==2.4.6
 silero-vad==6.3
 onnxruntime==1.32.0
-# Step 3b: ASR. Whisper small failed the probe, so the model is whisper-medium.
+# Step 3b: ASR. Whisper small and medium failed the probes, so the model is whisper-large-v3-turbo.
 transformers==5.27.1
 # Step 4: CLIP triage. pillow reads the images. The CLIP model needs no extra package.
 pillow==13.0.0

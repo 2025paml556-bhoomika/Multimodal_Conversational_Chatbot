@@ -1,13 +1,13 @@
 {
   "path": "data/q_diff_mix.wav",
-  "prompt": "क्यू 2 का रेवेन्यू, क्यू 1 से कितना higher hai?",
-  "spoken": "क्यू 2 का रेवेन्यू, क्यू 1 से कितना higher hai?",
+  "prompt": "Q2 का revenue, Q1 से कितना higher hai?",
+  "spoken": "Q2 का revenue, Q1 से कितना higher hai?",
   "language": "hi-en",
   "voice": "hi-IN-SwaraNeural",
   "expected_result": 30,
   "expected_tool": "compute(\"150 - 120\")",
   "sample_rate_hz": 48000,
-  "duration_s": 4.54,
+  "duration_s": 4.39,
   "channels": 1,
   "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
 }

@@ -27,9 +27,9 @@ Q1_Q2_COLORS = {"Q1 Revenue": (76, 120, 168), "Q2 Revenue": (245, 133, 24)}
 Q3_COLOR_HEX = "#54A24B"
 Q3_COLORS = {"Q3 Revenue": (84, 162, 75)}
 BLUR_RADIUS = 6
-# Whisper medium loops on stronger noise. A loop also scores a high mean confidence,
-# so these two levels were picked from a scan: no loop, confidence clearly below the clean file.
-NOISE_SNR_DB = {"q_diff_hi_noisy1.wav": (4.0, 11), "q_diff_hi_noisy2.wav": (0.0, 11)}
+# Picked from a scan with whisper-large-v3-turbo: no loop, confidence clearly below ASR_CONFIDENCE_MIN.
+# Confidence rises again on much stronger noise, so scan again if the ASR model changes.
+NOISE_SNR_DB = {"q_diff_hi_noisy1.wav": (-1.0, 11), "q_diff_hi_noisy2.wav": (-2.0, 11)}
 
 
 def write_chart_q3() -> None:
