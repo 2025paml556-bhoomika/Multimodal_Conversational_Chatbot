@@ -1,0 +1,26 @@
+{
+  "chart_id": "chart_q3",
+  "image": "data/chart_q3.png",
+  "title": "Revenue",
+  "bars": [
+    {
+      "name": "Q3 Revenue",
+      "value": 90,
+      "unit": "INR",
+      "box": [
+        367,
+        290,
+        661,
+        491
+      ]
+    }
+  ],
+  "not_on_chart": [
+    "profit"
+  ],
+  "image_size": {
+    "width": 960,
+    "height": 540
+  },
+  "box_format": "[x1, y1, x2, y2] in image pixels. The box covers the bar only."
+}

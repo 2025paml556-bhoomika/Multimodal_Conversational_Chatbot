@@ -1,0 +1,13 @@
+{
+  "path": "data/q_diff_en.wav",
+  "prompt": "How much higher is Q2 revenue than Q1 in this chart?",
+  "spoken": "How much higher is Q2 revenue than Q1 in this chart?",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "expected_result": 30,
+  "expected_tool": "compute(\"150 - 120\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 4.63,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}

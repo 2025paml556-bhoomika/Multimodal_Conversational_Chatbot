@@ -3,8 +3,35 @@
   "image": "data/chart_q1_q2.png",
   "title": "Revenue",
   "bars": [
-    {"name": "Q1 Revenue", "value": 120, "unit": "INR"},
-    {"name": "Q2 Revenue", "value": 150, "unit": "INR"}
+    {
+      "name": "Q1 Revenue",
+      "value": 120,
+      "unit": "INR",
+      "box": [
+        125,
+        223,
+        401,
+        493
+      ]
+    },
+    {
+      "name": "Q2 Revenue",
+      "value": 150,
+      "unit": "INR",
+      "box": [
+        627,
+        156,
+        903,
+        493
+      ]
+    }
   ],
-  "not_on_chart": ["profit"]
+  "not_on_chart": [
+    "profit"
+  ],
+  "image_size": {
+    "width": 960,
+    "height": 540
+  },
+  "box_format": "[x1, y1, x2, y2] in image pixels. The box covers the bar only."
 }

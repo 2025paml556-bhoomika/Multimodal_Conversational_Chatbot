@@ -27,7 +27,7 @@ Record or save three files. Each file asks the Q2 versus Q1 revenue question.
 |---|---|---|
 | `data/q_diff_hi.wav` | Hindi | "इस चार्ट में Q2 revenue, Q1 से कितनी ज़्यादा है?" |
 | `data/q_diff_en.wav` | English | "How much higher is Q2 revenue than Q1 in this chart?" |
-| `data/q_diff_mix.wav` | Hindi + English | "Q2 revenue, Q1 से how much ज़्यादा है?" |
+| `data/q_diff_mix.wav` | Hindi + English | "Q2 का revenue, Q1 से कितना higher hai?" |
 
 Each expected number is still 30. The expected tool is still `compute("150 - 120")`.
 

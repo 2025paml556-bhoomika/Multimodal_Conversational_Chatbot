@@ -19,5 +19,15 @@ pillow==13.0.0
 # Step 5: VLM. The Qwen processor needs torchvision. It must match the CUDA torch build.
 # Install with: pip install torchvision==0.29.2 --extra-index-url https://download.pytorch.org/whl/cu134
 torchvision==0.29.2
-# Step 6: 4-bit LLM load.
+# Step 6: 4-bit LLM load. Slice 2 also loads the VLM (Qwen2.5-VL-7B) in 4-bit.
 bitsandbytes==0.51.0
+# Step 7: English TTS. Kokoro-82M replaces SpeechT5. The SpeechT5 English reply was short and flat.
+# kokoro needs misaki[en]. misaki[en] also installs spacy-curated-transformers. That package calls
+# torch.jit.script, which this torch build does not have, so spacy cannot load. Kokoro does not use it.
+# After the install, run:
+#   pip uninstall -y spacy-curated-transformers curated-transformers curated-tokenizers
+kokoro==0.9.4
+misaki[en]==0.9.4
+spacy==3.8.21
+# misaki downloads this model on the first run if it is missing. Pin it to install it offline.
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

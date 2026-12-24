@@ -1,0 +1,18 @@
+{
+  "prompt": "इस चार्ट में Q2 revenue, Q1 से कितनी ज़्यादा है?",
+  "files": {
+    "q_diff_hi_noisy1.wav": {
+      "source": "q_diff_hi.wav",
+      "noise": "white",
+      "snr_db": 4.0,
+      "seed": 11
+    },
+    "q_diff_hi_noisy2.wav": {
+      "source": "q_diff_hi.wav",
+      "noise": "white",
+      "snr_db": 0.0,
+      "seed": 11
+    }
+  },
+  "note": "Low-confidence inputs for the Slice 2 ASR repair."
+}

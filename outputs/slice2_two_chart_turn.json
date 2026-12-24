@@ -1,0 +1,54 @@
+{
+  "question": "क्या यह पहले वाले चार्ट से खराब है?",
+  "charts": [
+    "chart_q3",
+    "chart_q1_q2"
+  ],
+  "citations": [
+    {
+      "value": 90,
+      "source": "chart",
+      "ref": "chart_q3/Q3 Revenue",
+      "chart_id": "chart_q3",
+      "bar": "Q3 Revenue",
+      "box": [
+        182,
+        283,
+        659,
+        512
+      ]
+    },
+    {
+      "value": 150,
+      "source": "chart",
+      "ref": "chart_q1_q2/Q2 Revenue",
+      "chart_id": "chart_q1_q2",
+      "bar": "Q2 Revenue",
+      "box": [
+        589,
+        151,
+        945,
+        412
+      ]
+    },
+    {
+      "value": 60,
+      "source": "compute",
+      "ref": "call-1",
+      "expression": "150 - 90",
+      "result": 60
+    }
+  ],
+  "compute_calls": [
+    {
+      "tool": "compute",
+      "arguments": {
+        "expression": "150 - 90"
+      },
+      "ok": true,
+      "result": 60,
+      "call_id": "call-1"
+    }
+  ],
+  "reply_text": "हां, इस चार्ट में Q3 revenue 90 है और पहले वाले चार्ट में Q2 revenue 150 था, तो यह 60 कम है।"
+}
