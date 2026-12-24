@@ -1,0 +1,17 @@
+{
+  "files": {
+    "q_diff_mix_noisy1.wav": {
+      "source": "q_diff_mix.wav",
+      "noise": "white",
+      "snr_db": -2.0,
+      "seed": 11
+    },
+    "q_diff_mix_noisy2.wav": {
+      "source": "q_diff_mix.wav",
+      "noise": "white",
+      "snr_db": -3.0,
+      "seed": 11
+    }
+  },
+  "note": "Low-confidence inputs for the language tests."
+}

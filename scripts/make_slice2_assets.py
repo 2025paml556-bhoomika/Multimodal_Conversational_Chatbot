@@ -30,6 +30,8 @@ BLUR_RADIUS = 6
 # Picked from a scan with whisper-large-v3-turbo: no loop, confidence clearly below ASR_CONFIDENCE_MIN.
 # Confidence rises again on much stronger noise, so scan again if the ASR model changes.
 NOISE_SNR_DB = {"q_diff_hi_noisy1.wav": (-1.0, 11), "q_diff_hi_noisy2.wav": (-2.0, 11)}
+# Each language needs its own levels: English stays readable in much stronger noise than mixed speech.
+LANGUAGE_NOISE_SNR_DB = {"q_diff_en": (-10.0, -11.0), "q_diff_mix": (-2.0, -3.0)}
 
 
 def write_chart_q3() -> None:
@@ -138,11 +140,32 @@ def write_noisy_audio() -> None:
     )
 
 
+def write_language_noisy_audio() -> None:
+    """Add white noise to the English and mixed questions, at the levels in LANGUAGE_NOISE_SNR_DB."""
+    for source, levels in LANGUAGE_NOISE_SNR_DB.items():
+        speech, rate = read_wav(DATA / f"{source}.wav")
+        loud = speech[np.abs(speech) > 0.05 * np.abs(speech).max()]
+        speech_rms = float(np.sqrt(np.mean(loud**2)))
+        meta = {}
+        for number, snr_db in enumerate(levels, start=1):
+            name = f"{source}_noisy{number}.wav"
+            noise = np.random.default_rng(11).standard_normal(speech.shape[0])
+            mixed = speech + noise * speech_rms / 10 ** (snr_db / 20)
+            mixed *= min(1.0, 32000 / np.abs(mixed).max())
+            write_wav(DATA / name, mixed, rate)
+            meta[name] = {"source": f"{source}.wav", "noise": "white", "snr_db": snr_db, "seed": 11}
+        (DATA / f"{source}_noisy.json").write_text(
+            json.dumps({"files": meta, "note": "Low-confidence inputs for the language tests."}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+
 def main() -> None:
     write_chart_q3()
     write_truths()
     write_blurry()
     write_noisy_audio()
+    write_language_noisy_audio()
     for name in ("chart_q1_q2.json", "chart_q3.json"):
         truth = json.loads((DATA / name).read_text(encoding="utf-8"))
         print(name, [(bar["name"], bar["value"], bar["box"]) for bar in truth["bars"]])
