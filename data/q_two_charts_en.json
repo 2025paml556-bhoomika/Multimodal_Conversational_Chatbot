@@ -1,0 +1,13 @@
+{
+  "path": "data/q_two_charts_en.wav",
+  "prompt": "Is this worse than the earlier chart?",
+  "spoken": "Is this worse than the earlier chart?",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "expected_result": 60,
+  "expected_tool": "compute(\"150 - 90\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 3.19,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}

@@ -1,0 +1,13 @@
+{
+  "path": "data/q_two_charts_hi.wav",
+  "prompt": "क्या यह पहले वाले चार्ट से खराब है?",
+  "spoken": "क्या यह पहले वाले चार्ट से खराब है?",
+  "language": "hi",
+  "voice": "hi-IN-SwaraNeural",
+  "expected_result": 60,
+  "expected_tool": "compute(\"150 - 90\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 3.6,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}

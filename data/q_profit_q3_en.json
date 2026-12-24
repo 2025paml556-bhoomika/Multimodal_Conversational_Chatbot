@@ -1,0 +1,13 @@
+{
+  "path": "data/q_profit_q3_en.wav",
+  "prompt": "What is the Q3 profit?",
+  "spoken": "What is the Q3 profit?",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "expected_result": null,
+  "expected_tool": "fetch_kpi(\"profit\", \"Q3\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 2.71,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}

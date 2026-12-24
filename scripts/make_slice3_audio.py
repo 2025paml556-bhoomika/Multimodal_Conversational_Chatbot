@@ -1,4 +1,6 @@
-"""Create the Slice 3 English and mixed speech files. No model is loaded.
+"""Create the Slice 3 speech files. No model is loaded.
+
+To create only some files, give their names as arguments. CASES lists the test case files.
 
 The existing Hindi file stays as it is.
 
@@ -15,6 +17,7 @@ Run: uv run --with edge-tts==7.4.2 python scripts/make_slice3_audio.py
 import asyncio
 import json
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -40,6 +43,25 @@ SPEECH = {
         "voice": "hi-IN-SwaraNeural",
     },
 }
+
+VOICES = {"en": "en-IN-NeerjaNeural", "hi": "hi-IN-SwaraNeural", "hi-en": "hi-IN-SwaraNeural"}
+# name: (sentence, language, expected result, expected tool). A result of None means the bot must ask.
+CASES = {
+    "q_profit_q2_en": ("What is the Q2 profit?", "en", 40, 'fetch_kpi("profit", "Q2")'),
+    "q_profit_q2_hi": ("Q2 profit कितना है?", "hi", 40, 'fetch_kpi("profit", "Q2")'),
+    "q_profit_q2_mix": ("Q2 का profit कितना है?", "hi-en", 40, 'fetch_kpi("profit", "Q2")'),
+    "q_profit_q3_en": ("What is the Q3 profit?", "en", None, 'fetch_kpi("profit", "Q3")'),
+    "q_profit_q3_hi": ("Q3 profit कितना है?", "hi", None, 'fetch_kpi("profit", "Q3")'),
+    "q_profit_q3_mix": ("Q3 का profit कितना है?", "hi-en", None, 'fetch_kpi("profit", "Q3")'),
+    "q_two_charts_en": ("Is this worse than the earlier chart?", "en", 60, 'compute("150 - 90")'),
+    "q_two_charts_hi": ("क्या यह पहले वाले चार्ट से खराब है?", "hi", 60, 'compute("150 - 90")'),
+    "q_two_charts_mix": ("क्या यह previous chart से worse है?", "hi-en", 60, 'compute("150 - 90")'),
+}
+SPEECH.update({
+    name: {"prompt": text, "spoken": text, "language": language, "voice": VOICES[language],
+           "expected_result": result, "expected_tool": tool}
+    for name, (text, language, result, tool) in CASES.items()
+})
 
 
 def wav_info(path: Path) -> dict:
@@ -83,8 +105,8 @@ async def synthesize(name: str, item: dict) -> None:
         "spoken": item["spoken"],
         "language": item["language"],
         "voice": item["voice"],
-        "expected_result": EXPECTED_RESULT,
-        "expected_tool": EXPECTED_TOOL,
+        "expected_result": item.get("expected_result", EXPECTED_RESULT),
+        "expected_tool": item.get("expected_tool", EXPECTED_TOOL),
         "sample_rate_hz": info["sample_rate_hz"],
         "duration_s": info["duration_s"],
         "channels": info["channels"],
@@ -94,10 +116,10 @@ async def synthesize(name: str, item: dict) -> None:
     print(name, info["duration_s"], "s", item["voice"])
 
 
-async def main() -> None:
-    for name, item in SPEECH.items():
-        await synthesize(name, item)
+async def main(names: list[str]) -> None:
+    for name in names or SPEECH:
+        await synthesize(name, SPEECH[name])
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(sys.argv[1:]))

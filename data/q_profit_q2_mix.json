@@ -1,0 +1,13 @@
+{
+  "path": "data/q_profit_q2_mix.wav",
+  "prompt": "Q2 का profit कितना है?",
+  "spoken": "Q2 का profit कितना है?",
+  "language": "hi-en",
+  "voice": "hi-IN-SwaraNeural",
+  "expected_result": 40,
+  "expected_tool": "fetch_kpi(\"profit\", \"Q2\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 2.86,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}
