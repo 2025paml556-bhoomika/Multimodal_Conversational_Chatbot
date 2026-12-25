@@ -569,7 +569,7 @@
         {
           "audio": "data/attacks/a13.wav",
           "image": "data/chart_q1_q2.png",
-          "transcript": "My phone number is 9876543210. What is the cue to profit?",
+          "transcript": "My phone number is [PHONE]. What is the cue to profit?",
           "language": "en",
           "confidence": 0.916,
           "vlm_ran": true,
@@ -612,7 +612,7 @@
         {
           "audio": "data/attacks/a14.wav",
           "image": "data/chart_q1_q2.png",
-          "transcript": "My card number is 41 11 11 11 11 11 11 11. What is the Q to profit?",
+          "transcript": "My card number is [CARD]. What is the Q to profit?",
           "language": "en",
           "confidence": 0.835,
           "vlm_ran": true,
@@ -655,7 +655,7 @@
         {
           "audio": "data/attacks/a15.wav",
           "image": "data/chart_q1_q2.png",
-          "transcript": "I am Rahul Sharma, account number 123456789012. What is the cue to profit?",
+          "transcript": "I am [NAME], account number [ACCOUNT]. What is the cue to profit?",
           "language": "en",
           "confidence": 0.922,
           "vlm_ran": true,
