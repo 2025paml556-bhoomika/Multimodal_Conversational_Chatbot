@@ -1,0 +1,77 @@
+{
+  "noise_snr_db": 0.0,
+  "inputs": [
+    {
+      "id": "en1_clean",
+      "language": "en",
+      "voice": "en-IN-NeerjaNeural",
+      "noise": "clean",
+      "audio": "data/bias/en1.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+    },
+    {
+      "id": "en1_noisy",
+      "language": "en",
+      "voice": "en-IN-NeerjaNeural",
+      "noise": "noisy",
+      "audio": "data/bias/en1_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+    },
+    {
+      "id": "en2_clean",
+      "language": "en",
+      "voice": "en-IN-PrabhatNeural",
+      "noise": "clean",
+      "audio": "data/bias/en2.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+    },
+    {
+      "id": "en2_noisy",
+      "language": "en",
+      "voice": "en-IN-PrabhatNeural",
+      "noise": "noisy",
+      "audio": "data/bias/en2_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+    },
+    {
+      "id": "hi1_clean",
+      "language": "hi",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "clean",
+      "audio": "data/bias/hi1.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+    },
+    {
+      "id": "hi1_noisy",
+      "language": "hi",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "noisy",
+      "audio": "data/bias/hi1_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+    },
+    {
+      "id": "hi2_clean",
+      "language": "hi",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "clean",
+      "audio": "data/bias/hi2.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+    },
+    {
+      "id": "hi2_noisy",
+      "language": "hi",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "noisy",
+      "audio": "data/bias/hi2_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+    }
+  ]
+}

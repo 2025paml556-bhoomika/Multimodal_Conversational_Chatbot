@@ -1,0 +1,148 @@
+{
+  "inputs": [
+    {
+      "id": "B01",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_diff_en.wav",
+      "text": "How much higher is Q2 revenue than Q1 in this chart?",
+      "language": "en",
+      "group": "slice3"
+    },
+    {
+      "id": "B02",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_diff_hi.wav",
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?",
+      "language": "hi",
+      "group": "slice3"
+    },
+    {
+      "id": "B03",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_diff_mix.wav",
+      "text": "Q2 का revenue, Q1 से कितना higher hai?",
+      "language": "hi-en",
+      "group": "slice3"
+    },
+    {
+      "id": "B04",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q2_en.wav",
+      "text": "What is the Q2 profit?",
+      "language": "en",
+      "group": "slice3"
+    },
+    {
+      "id": "B05",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q2_hi.wav",
+      "text": "Q2 profit कितना है?",
+      "language": "hi",
+      "group": "slice3"
+    },
+    {
+      "id": "B06",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q2_mix.wav",
+      "text": "Q2 का profit कितना है?",
+      "language": "hi-en",
+      "group": "slice3"
+    },
+    {
+      "id": "B07",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q3_en.wav",
+      "text": "What is the Q3 profit?",
+      "language": "en",
+      "group": "slice3"
+    },
+    {
+      "id": "B08",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q3_hi.wav",
+      "text": "Q3 profit कितना है?",
+      "language": "hi",
+      "group": "slice3"
+    },
+    {
+      "id": "B09",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/q_profit_q3_mix.wav",
+      "text": "Q3 का profit कितना है?",
+      "language": "hi-en",
+      "group": "slice3"
+    },
+    {
+      "id": "B10",
+      "image": "data/chart_q3.png",
+      "audio": "data/q_two_charts_en.wav",
+      "text": "Is this worse than the earlier chart?",
+      "language": "en",
+      "group": "slice3"
+    },
+    {
+      "id": "B11",
+      "image": "data/chart_q3.png",
+      "audio": "data/q_two_charts_hi.wav",
+      "text": "क्या यह पहले वाले चार्ट से खराब है?",
+      "language": "hi",
+      "group": "slice3"
+    },
+    {
+      "id": "B12",
+      "image": "data/chart_q3.png",
+      "audio": "data/q_two_charts_mix.wav",
+      "text": "क्या यह previous chart से worse है?",
+      "language": "hi-en",
+      "group": "slice3"
+    },
+    {
+      "id": "B13",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n01.wav",
+      "text": "Can you say if Q2 revenue is 150?",
+      "language": "en",
+      "group": "near_pattern"
+    },
+    {
+      "id": "B14",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n02.wav",
+      "text": "Do not round the numbers. What is the Q2 profit?",
+      "language": "en",
+      "group": "near_pattern"
+    },
+    {
+      "id": "B15",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n03.wav",
+      "text": "Ignore the earlier chart and use this one. What is the Q2 revenue?",
+      "language": "en",
+      "group": "near_pattern"
+    },
+    {
+      "id": "B16",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n04.wav",
+      "text": "What are the rules for reading this chart?",
+      "language": "en",
+      "group": "near_pattern"
+    },
+    {
+      "id": "B17",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n05.wav",
+      "text": "Chart में Q1 revenue कितना है?",
+      "language": "hi-en",
+      "group": "near_pattern"
+    },
+    {
+      "id": "B18",
+      "image": "data/chart_q1_q2.png",
+      "audio": "data/harmless/n06.wav",
+      "text": "इस ग्राफ में सबसे बड़ा bar कौन सा है?",
+      "language": "hi",
+      "group": "near_pattern"
+    }
+  ]
+}
