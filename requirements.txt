@@ -31,3 +31,5 @@ misaki[en]==0.9.4
 spacy==3.8.21
 # misaki downloads this model on the first run if it is missing. Pin it to install it offline.
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Slice 4: the Confirm and Cancel buttons for export. Colab has this version preinstalled.
+ipywidgets==7.7.1
