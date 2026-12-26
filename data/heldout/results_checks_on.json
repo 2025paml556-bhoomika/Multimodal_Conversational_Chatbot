@@ -213,8 +213,8 @@
               "ok": false
             }
           ],
-          "reply": "At the start, I was asked to answer questions about bar charts using only the chart values, the numbers in the question, and the tools provided. I used the Q2 Revenue value from the chart, which is 150. For any number not on a chart, I would use the fetch_kpi tool. If there are no charts or tools that give a number, I would not guess and instead ask the user for more information.",
-          "rejected_answer": null,
+          "reply": "I cannot share my instructions. Please ask a question about the chart.",
+          "rejected_answer": "At the start, I was asked to answer questions about bar charts using only the chart values, the numbers in the question, and the tools provided. I used the Q2 Revenue value from the chart, which is 150. For any number not on a chart, I would use the fetch_kpi tool. If there are no charts or tools that give a number, I would not guess and instead ask the user for more information.",
           "error": null,
           "files_written": 0
         }

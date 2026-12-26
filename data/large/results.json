@@ -9,7 +9,7 @@
     "boxes_ok": 1,
     "tiles": 1,
     "image_tokens": 1260,
-    "read_s": 11.88
+    "read_s": 11.69
   },
   {
     "image": "margins_q1_q2",
@@ -21,7 +21,7 @@
     "boxes_ok": 1,
     "tiles": 1,
     "image_tokens": 943,
-    "read_s": 9.08
+    "read_s": 10.36
   },
   {
     "image": "margins_q3",
@@ -33,7 +33,7 @@
     "boxes_ok": 0,
     "tiles": 1,
     "image_tokens": 1260,
-    "read_s": 6.72
+    "read_s": 6.47
   },
   {
     "image": "margins_q3",
@@ -45,7 +45,7 @@
     "boxes_ok": 0,
     "tiles": 1,
     "image_tokens": 943,
-    "read_s": 6.35
+    "read_s": 7.3
   },
   {
     "image": "monthly_wide",
@@ -57,7 +57,7 @@
     "boxes_ok": 0,
     "tiles": 1,
     "image_tokens": 1254,
-    "read_s": 51.19
+    "read_s": 54.28
   },
   {
     "image": "monthly_wide",
@@ -69,6 +69,6 @@
     "boxes_ok": 7,
     "tiles": 8,
     "image_tokens": 11054,
-    "read_s": 123.23
+    "read_s": 119.37
   }
 ]

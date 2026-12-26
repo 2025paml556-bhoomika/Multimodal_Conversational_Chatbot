@@ -3,18 +3,18 @@
     "audio": "q_diff_en.wav",
     "image": "margins_q1_q2.png",
     "load_s": {
-      "asr": 3.43,
-      "triage": 2.51,
-      "vlm": 31.41,
-      "llm": 28.32
+      "asr": 3.46,
+      "triage": 2.54,
+      "vlm": 32.43,
+      "llm": 27.69
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.68,
-      "triage": 0.29,
-      "vlm": 21.73,
-      "llm": 8.23,
-      "tts": 0.23
+      "asr": 0.73,
+      "triage": 0.26,
+      "vlm": 22.09,
+      "llm": 8.24,
+      "tts": 0.21
     },
     "transcript": "How much higher is Q2 revenue than Q1 in this chart?",
     "language": "en",
@@ -94,24 +94,24 @@
       }
     ],
     "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1 revenue.",
-    "total_s": 96.88
+    "total_s": 97.71
   },
   {
     "audio": "q_two_charts_hi.wav",
     "image": "margins_q3.png",
     "load_s": {
-      "asr": 3.49,
-      "triage": 2.53,
-      "vlm": 31.76,
-      "llm": 28.9
+      "asr": 3.51,
+      "triage": 2.55,
+      "vlm": 32.63,
+      "llm": 28.49
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.84,
-      "triage": 0.28,
-      "vlm": 20.44,
-      "llm": 8.5,
-      "tts": 0.19
+      "asr": 0.78,
+      "triage": 0.29,
+      "vlm": 20.29,
+      "llm": 8.7,
+      "tts": 0.21
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
     "language": "hi",
@@ -181,20 +181,20 @@
       }
     ],
     "reply": "हां, यहाँ Q3 revenue 180 है जबकि पहले वाले चार्ट में Q2 revenue 265 था, तो यहाँ खराब है।",
-    "total_s": 96.99
+    "total_s": 97.51
   },
   {
     "audio": "q_profit_q2_mix.wav",
     "image": null,
     "load_s": {
-      "asr": 3.48,
+      "asr": 3.67,
       "llm": 0.0
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.68,
-      "llm": 6.01,
-      "tts": 0.15
+      "asr": 0.74,
+      "llm": 5.9,
+      "tts": 0.17
     },
     "transcript": "Q2 का profit कितना है?",
     "language": "hi",
@@ -251,6 +251,6 @@
       }
     ],
     "reply": "Q2 में profit 40 INR है।",
-    "total_s": 10.34
+    "total_s": 10.5
   }
 ]
