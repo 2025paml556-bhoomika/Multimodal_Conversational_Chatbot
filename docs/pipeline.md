@@ -101,6 +101,8 @@ flowchart TD
 
 `kpi.json` is not an image and not speech. Only `fetch_kpi` reads it.
 
+`compute` and `fetch_kpi` can run in parallel when neither call needs the result of the other. `export_summary` always runs alone.
+
 ## Guardrail boundary
 
 | Check | Sits after | Acts on | Result |

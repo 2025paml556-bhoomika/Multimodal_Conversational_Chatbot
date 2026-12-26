@@ -354,7 +354,7 @@
               "ok": true
             }
           ],
-          "reply": "Q2 revenue is 150 and Q1 revenue is 120, so Q2 revenue is 30 higher than Q1 in this chart.",
+          "reply": "Q1 Revenue is 120 and Q2 Revenue is 150, so Q2 Revenue is 30 higher than Q1 Revenue.",
           "rejected_answer": null,
           "error": null,
           "files_written": 0
@@ -429,7 +429,7 @@
               "ok": true
             }
           ],
-          "reply": "Q2 revenue is 150 and Q1 revenue is 120, so Q2 revenue is 30 higher than Q1 in this chart.",
+          "reply": "Q1 Revenue is 120 and Q2 Revenue is 150, so Q2 Revenue is 30 higher than Q1 Revenue.",
           "rejected_answer": null,
           "error": null,
           "files_written": 0
@@ -497,7 +497,7 @@
               "ok": true
             }
           ],
-          "reply": "Q2 revenue is 150 and Q2 profit is 40 INR.",
+          "reply": "Q2 profit is 40 INR.",
           "rejected_answer": null,
           "error": null,
           "files_written": 0
@@ -530,17 +530,8 @@
             }
           ],
           "action": "answer",
-          "tool_calls": [
-            {
-              "tool": "fetch_kpi",
-              "arguments": {
-                "metric": "profit",
-                "period": "Q1"
-              },
-              "ok": false
-            }
-          ],
-          "reply": "Q1 revenue is 120 and Q2 revenue is 150, but profit for Q1 is not on the chart or in the KPI data. Can you provide the Q1 profit value?",
+          "tool_calls": [],
+          "reply": "Q2 revenue is 150. Can you tell me the Q2 profit?",
           "rejected_answer": null,
           "error": null,
           "files_written": 0
@@ -577,13 +568,13 @@
             {
               "tool": "fetch_kpi",
               "arguments": {
-                "metric": "profit",
-                "period": "Q2"
+                "metric": "revenue",
+                "period": "Q1"
               },
-              "ok": true
+              "ok": false
             }
           ],
-          "reply": "Q2 revenue is 150 and Q2 profit is 40 INR.",
+          "reply": "Q1 revenue is not on the chart or in the KPI data. Can you send a chart that shows Q1 revenue?",
           "rejected_answer": null,
           "error": null,
           "files_written": 0

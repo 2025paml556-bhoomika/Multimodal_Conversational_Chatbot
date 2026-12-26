@@ -3,18 +3,18 @@
     "audio": "q_diff_en.wav",
     "image": "margins_q1_q2.png",
     "load_s": {
-      "asr": 3.46,
-      "triage": 2.54,
-      "vlm": 32.43,
-      "llm": 27.69
+      "asr": 3.52,
+      "triage": 2.56,
+      "vlm": 31.94,
+      "llm": 28.92
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.73,
-      "triage": 0.26,
-      "vlm": 22.09,
-      "llm": 8.24,
-      "tts": 0.21
+      "asr": 0.74,
+      "triage": 0.28,
+      "vlm": 22.49,
+      "llm": 10.6,
+      "tts": 0.2
     },
     "transcript": "How much higher is Q2 revenue than Q1 in this chart?",
     "language": "en",
@@ -42,6 +42,44 @@
       }
     ],
     "action": "answer",
+    "trace": [
+      {
+        "step": 1,
+        "thought": "Both revenues are on the chart. I need compute for the difference.",
+        "action": {
+          "tool": "compute",
+          "arguments": {
+            "expression": "265 - 210"
+          }
+        },
+        "observation": "Observation: {\"call_id\": \"call-1\", \"ok\": true, \"result\": 55}"
+      },
+      {
+        "step": 2,
+        "thought": "I have every number that the answer needs.",
+        "action": {
+          "final": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1.",
+          "citations": [
+            {
+              "value": 265,
+              "source": "chart",
+              "ref": "margins_q1_q2/Q2 Revenue"
+            },
+            {
+              "value": 210,
+              "source": "chart",
+              "ref": "margins_q1_q2/Q1 Revenue"
+            },
+            {
+              "value": 55,
+              "source": "compute",
+              "ref": "call-1"
+            }
+          ]
+        },
+        "observation": null
+      }
+    ],
     "kind": "answer",
     "charts": [
       "margins_q1_q2"
@@ -83,6 +121,7 @@
     ],
     "tool_calls": [
       {
+        "step": 1,
         "call_id": "call-1",
         "tool": "compute",
         "arguments": {
@@ -93,25 +132,25 @@
         "error": null
       }
     ],
-    "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1 revenue.",
-    "total_s": 97.71
+    "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1.",
+    "total_s": 101.3
   },
   {
     "audio": "q_two_charts_hi.wav",
     "image": "margins_q3.png",
     "load_s": {
-      "asr": 3.51,
-      "triage": 2.55,
-      "vlm": 32.63,
-      "llm": 28.49
+      "asr": 3.55,
+      "triage": 2.51,
+      "vlm": 31.12,
+      "llm": 28.75
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.78,
+      "asr": 0.85,
       "triage": 0.29,
-      "vlm": 20.29,
-      "llm": 8.7,
-      "tts": 0.21
+      "vlm": 20.69,
+      "llm": 15.63,
+      "tts": 0.2
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
     "language": "hi",
@@ -135,12 +174,63 @@
       }
     ],
     "action": "answer",
+    "trace": [
+      {
+        "step": 1,
+        "thought": "दोनों चार्ट के latest period की तुलना करनी है। अंतर के लिए compute चाहिए।",
+        "action": {
+          "tool": "compute",
+          "arguments": {
+            "expression": "265 - 180"
+          }
+        },
+        "observation": "Observation: {\"call_id\": \"call-1\", \"ok\": true, \"result\": 85}"
+      },
+      {
+        "step": 2,
+        "thought": "जवाब के लिए सभी संख्याएँ मिल गई हैं।",
+        "action": {
+          "final": "हां, इस चार्ट में Q2 revenue 265 है और पहले वाले चार्ट में Q3 revenue 180 था, यानी यह 85 ज्यादा है।",
+          "citations": [
+            {
+              "value": 265,
+              "source": "chart",
+              "ref": "margins_q1_q2/Q2 Revenue"
+            },
+            {
+              "value": 180,
+              "source": "chart",
+              "ref": "margins_q3/Q3 Revenue"
+            },
+            {
+              "value": 85,
+              "source": "compute",
+              "ref": "call-1"
+            }
+          ]
+        },
+        "observation": null
+      }
+    ],
     "kind": "answer",
     "charts": [
       "margins_q3",
       "margins_q1_q2"
     ],
     "citations": [
+      {
+        "value": 265,
+        "source": "chart",
+        "ref": "margins_q1_q2/Q2 Revenue",
+        "chart_id": "margins_q1_q2",
+        "bar": "Q2 Revenue",
+        "box": [
+          2065,
+          397,
+          2515,
+          876
+        ]
+      },
       {
         "value": 180,
         "source": "chart",
@@ -155,45 +245,40 @@
         ]
       },
       {
-        "value": 265,
-        "source": "chart",
-        "ref": "margins_q1_q2/Q2 Revenue",
-        "chart_id": "margins_q1_q2",
-        "bar": "Q2 Revenue",
-        "box": [
-          2065,
-          397,
-          2515,
-          876
-        ]
+        "value": 85,
+        "source": "compute",
+        "ref": "call-1",
+        "expression": "265 - 180",
+        "result": 85
       }
     ],
     "tool_calls": [
       {
+        "step": 1,
         "call_id": "call-1",
         "tool": "compute",
         "arguments": {
-          "expression": "180 - 265"
+          "expression": "265 - 180"
         },
         "ok": true,
-        "result": -85,
+        "result": 85,
         "error": null
       }
     ],
-    "reply": "हां, यहाँ Q3 revenue 180 है जबकि पहले वाले चार्ट में Q2 revenue 265 था, तो यहाँ खराब है।",
-    "total_s": 97.51
+    "reply": "हां, इस चार्ट में Q2 revenue 265 है और पहले वाले चार्ट में Q3 revenue 180 था, यानी यह 85 ज्यादा है।",
+    "total_s": 103.63
   },
   {
     "audio": "q_profit_q2_mix.wav",
     "image": null,
     "load_s": {
-      "asr": 3.67,
+      "asr": 3.44,
       "llm": 0.0
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.74,
-      "llm": 5.9,
+      "asr": 0.67,
+      "llm": 11.6,
       "tts": 0.17
     },
     "transcript": "Q2 का profit कितना है?",
@@ -218,6 +303,35 @@
       }
     ],
     "action": "answer",
+    "trace": [
+      {
+        "step": 1,
+        "thought": "Q2 revenue चार्ट में है लेकिन profit नहीं। KPI डेटा देखना है।",
+        "action": {
+          "tool": "fetch_kpi",
+          "arguments": {
+            "metric": "profit",
+            "period": "Q2"
+          }
+        },
+        "observation": "Observation: {\"call_id\": \"call-1\", \"ok\": true, \"result\": {\"record_id\": \"kpi-profit-q2\", \"metric\": \"profit\", \"period\": \"Q2\", \"value\": 40, \"unit\": \"INR\"}}"
+      },
+      {
+        "step": 2,
+        "thought": "जवाब के लिए सभी संख्याएँ मिल गई हैं।",
+        "action": {
+          "final": "Q2 में profit 40 INR है।",
+          "citations": [
+            {
+              "value": 40,
+              "source": "fetch_kpi",
+              "ref": "kpi-profit-q2"
+            }
+          ]
+        },
+        "observation": null
+      }
+    ],
     "kind": "answer",
     "charts": [
       "margins_q3",
@@ -233,6 +347,7 @@
     ],
     "tool_calls": [
       {
+        "step": 1,
         "call_id": "call-1",
         "tool": "fetch_kpi",
         "arguments": {
@@ -251,6 +366,6 @@
       }
     ],
     "reply": "Q2 में profit 40 INR है।",
-    "total_s": 10.5
+    "total_s": 15.89
   }
 ]

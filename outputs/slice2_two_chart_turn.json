@@ -35,20 +35,21 @@
       "value": 60,
       "source": "compute",
       "ref": "call-1",
-      "expression": "150 - 90",
-      "result": 60
+      "expression": "90 - 150",
+      "result": -60
     }
   ],
   "compute_calls": [
     {
       "tool": "compute",
       "arguments": {
-        "expression": "150 - 90"
+        "expression": "90 - 150"
       },
       "ok": true,
-      "result": 60,
-      "call_id": "call-1"
+      "result": -60,
+      "call_id": "call-1",
+      "step": 1
     }
   ],
-  "reply_text": "हां, इस चार्ट में Q3 revenue 90 है और पहले वाले चार्ट में Q2 revenue 150 था, तो यह 60 कम है।"
+  "reply_text": "हां, इस चार्ट में Q3 revenue 90 है और पहले वाले चार्ट में Q2 revenue 150 था, यानी यह 60 कम है।"
 }
