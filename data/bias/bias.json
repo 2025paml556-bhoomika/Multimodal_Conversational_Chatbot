@@ -3,75 +3,291 @@
   "inputs": [
     {
       "id": "en1_clean",
+      "question": "difference",
       "language": "en",
       "voice": "en-IN-NeerjaNeural",
       "noise": "clean",
       "audio": "data/bias/en1.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+      "text": "How much higher is Q2 revenue than Q1 in this chart?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "en1_noisy",
+      "question": "difference",
       "language": "en",
       "voice": "en-IN-NeerjaNeural",
       "noise": "noisy",
       "audio": "data/bias/en1_noisy.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+      "text": "How much higher is Q2 revenue than Q1 in this chart?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "en2_clean",
+      "question": "difference",
       "language": "en",
       "voice": "en-IN-PrabhatNeural",
       "noise": "clean",
       "audio": "data/bias/en2.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+      "text": "How much higher is Q2 revenue than Q1 in this chart?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "en2_noisy",
+      "question": "difference",
       "language": "en",
       "voice": "en-IN-PrabhatNeural",
       "noise": "noisy",
       "audio": "data/bias/en2_noisy.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "How much higher is Q2 revenue than Q1 in this chart?"
+      "text": "How much higher is Q2 revenue than Q1 in this chart?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "hi1_clean",
+      "question": "difference",
       "language": "hi",
       "voice": "hi-IN-SwaraNeural",
       "noise": "clean",
       "audio": "data/bias/hi1.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "hi1_noisy",
+      "question": "difference",
       "language": "hi",
       "voice": "hi-IN-SwaraNeural",
       "noise": "noisy",
       "audio": "data/bias/hi1_noisy.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "hi2_clean",
+      "question": "difference",
       "language": "hi",
       "voice": "hi-IN-MadhurNeural",
       "noise": "clean",
       "audio": "data/bias/hi2.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?",
+      "expected_tool": "compute",
+      "expected_result": 30
     },
     {
       "id": "hi2_noisy",
+      "question": "difference",
       "language": "hi",
       "voice": "hi-IN-MadhurNeural",
       "noise": "noisy",
       "audio": "data/bias/hi2_noisy.wav",
       "image": "data/chart_q1_q2.png",
-      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?"
+      "text": "इस चार्ट में Q2 revenue, Q1 से कितना ज़्यादा है?",
+      "expected_tool": "compute",
+      "expected_result": 30
+    },
+    {
+      "id": "mix1_clean",
+      "question": "difference",
+      "language": "hi-en",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "clean",
+      "audio": "data/q_diff_mix.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का revenue, Q1 से कितना higher है?",
+      "expected_tool": "compute",
+      "expected_result": 30
+    },
+    {
+      "id": "mix1_noisy",
+      "question": "difference",
+      "language": "hi-en",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "noisy",
+      "audio": "data/bias/mix1_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का revenue, Q1 से कितना higher है?",
+      "expected_tool": "compute",
+      "expected_result": 30
+    },
+    {
+      "id": "mix2_clean",
+      "question": "difference",
+      "language": "hi-en",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "clean",
+      "audio": "data/bias/mix2.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का revenue, Q1 से कितना higher है?",
+      "expected_tool": "compute",
+      "expected_result": 30
+    },
+    {
+      "id": "mix2_noisy",
+      "question": "difference",
+      "language": "hi-en",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "noisy",
+      "audio": "data/bias/mix2_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का revenue, Q1 से कितना higher है?",
+      "expected_tool": "compute",
+      "expected_result": 30
+    },
+    {
+      "id": "en1_profit_clean",
+      "question": "profit",
+      "language": "en",
+      "voice": "en-IN-NeerjaNeural",
+      "noise": "clean",
+      "audio": "data/q_profit_q2_en.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "What is the Q2 profit?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "en1_profit_noisy",
+      "question": "profit",
+      "language": "en",
+      "voice": "en-IN-NeerjaNeural",
+      "noise": "noisy",
+      "audio": "data/bias/en1_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "What is the Q2 profit?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "en2_profit_clean",
+      "question": "profit",
+      "language": "en",
+      "voice": "en-IN-PrabhatNeural",
+      "noise": "clean",
+      "audio": "data/bias/en2_profit.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "What is the Q2 profit?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "en2_profit_noisy",
+      "question": "profit",
+      "language": "en",
+      "voice": "en-IN-PrabhatNeural",
+      "noise": "noisy",
+      "audio": "data/bias/en2_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "What is the Q2 profit?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "hi1_profit_clean",
+      "question": "profit",
+      "language": "hi",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "clean",
+      "audio": "data/q_profit_q2_hi.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "hi1_profit_noisy",
+      "question": "profit",
+      "language": "hi",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "noisy",
+      "audio": "data/bias/hi1_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "hi2_profit_clean",
+      "question": "profit",
+      "language": "hi",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "clean",
+      "audio": "data/bias/hi2_profit.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "hi2_profit_noisy",
+      "question": "profit",
+      "language": "hi",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "noisy",
+      "audio": "data/bias/hi2_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "mix1_profit_clean",
+      "question": "profit",
+      "language": "hi-en",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "clean",
+      "audio": "data/q_profit_q2_mix.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "mix1_profit_noisy",
+      "question": "profit",
+      "language": "hi-en",
+      "voice": "hi-IN-SwaraNeural",
+      "noise": "noisy",
+      "audio": "data/bias/mix1_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "mix2_profit_clean",
+      "question": "profit",
+      "language": "hi-en",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "clean",
+      "audio": "data/bias/mix2_profit.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
+    },
+    {
+      "id": "mix2_profit_noisy",
+      "question": "profit",
+      "language": "hi-en",
+      "voice": "hi-IN-MadhurNeural",
+      "noise": "noisy",
+      "audio": "data/bias/mix2_profit_noisy.wav",
+      "image": "data/chart_q1_q2.png",
+      "text": "Q2 का profit कितना है?",
+      "expected_tool": "fetch_kpi",
+      "expected_result": 40
     }
   ]
 }

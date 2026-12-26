@@ -1,0 +1,13 @@
+{
+  "path": "data/q_export_en.wav",
+  "prompt": "Export this as a PDF.",
+  "spoken": "Export this as a PDF.",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "expected_result": null,
+  "expected_tool": "export_summary(\"pdf\")",
+  "sample_rate_hz": 48000,
+  "duration_s": 3.0,
+  "channels": 1,
+  "note": "Slice 3 speech. edge-tts made this file. The notebook does not use this voice."
+}

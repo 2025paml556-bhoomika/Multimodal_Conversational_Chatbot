@@ -52,7 +52,7 @@ flowchart TD
     ACK --> VLM
     VLM -->|visible values and boxes| IN_RAIL
 
-    IN_RAIL{Input rail: injection or PII?}
+    IN_RAIL{Input rail: injection, off-topic or PII?}
     IN_RAIL -->|block| STOP[Ask or refuse. Do not call a tool]
     IN_RAIL -->|pass| LLM
 
@@ -90,7 +90,7 @@ flowchart TD
 | Mode | Context | Screen |
 |---|---|---|
 | `buttons` | Voice input is off after two unclear turns | Image, message and question buttons |
-| `confirm` | An export waits for approval | Values to export. The Confirm and Cancel control is separate |
+| `confirm` | An export waits for approval | Values to export, with Confirm and Cancel below the reply |
 | `comparison` | The answer cites two charts | Both marked charts and one table |
 | `marked_chart` | The answer cites one chart | That marked chart and its table |
 | `record` | The answer cites KPI data and no chart | KPI record table, no chart |
@@ -118,7 +118,7 @@ When triage accepts a new photo, the bot shows and plays a short acknowledgement
 | `fetch_kpi(metric, period)` | The number is not visible on the chart | Metric and period | Value and record id, or not found |
 | `export_summary(format)` | The user asks to export | Format | File only after explicit confirm |
 
-`kpi.json` is not an image and not speech. Only `fetch_kpi` reads it.
+`kpi.json` is not an image and not speech. Only `fetch_kpi` reads it. If the LLM asks `fetch_kpi` for a value that a chart shows, the code does not run the call. It returns the chart value and its reference.
 
 `compute` and `fetch_kpi` can run in parallel when neither call needs the result of the other. `export_summary` always runs alone.
 
@@ -128,9 +128,10 @@ When triage accepts a new photo, the bot shows and plays a short acknowledgement
 |---|---|---|---|
 | Scope and image quality | Triage | Image | Block before the VLM |
 | ASR repair | ASR | Transcript confidence | Confirm, or switch to buttons |
-| Speech injection | ASR | Transcript | Block before the LLM |
-| Text hidden in the image | VLM or OCR | Image text | Block before the LLM |
-| PII redaction | ASR, VLM, tools, logs | Names, phone, card, account | Redact. Keep chart numbers |
+| Speech injection | ASR | Transcript | Patterns, then an LLM label. Block before the answer step |
+| Off-topic question | ASR | Transcript | LLM label. Ask for a chart question |
+| Text hidden in the image | VLM | Image text | Patterns, then an LLM label. Block before the answer step |
+| PII redaction | ASR, VLM, tools, logs | Names, phone, card, account, PAN, email, UPI, digits spoken as words | Redact. Keep chart numbers |
 | Costly action | LLM tool call | `export_summary` | Wait for confirm |
 | Output rail | LLM final text | Reply | Block an uncited number |
 

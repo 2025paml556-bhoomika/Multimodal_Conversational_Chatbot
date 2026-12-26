@@ -1,0 +1,234 @@
+{
+  "wer": {
+    "English, clean": {
+      "turns": 19,
+      "words": 172,
+      "wer": 0.052,
+      "wer_pipeline": 0.029
+    },
+    "English, noisy": {
+      "turns": 2,
+      "words": 22,
+      "wer": 0.545,
+      "wer_pipeline": 0.545
+    },
+    "Hindi, clean": {
+      "turns": 7,
+      "words": 51,
+      "wer": 0.216,
+      "wer_pipeline": 0.098
+    },
+    "Hindi, noisy": {
+      "turns": 1,
+      "words": 10,
+      "wer": 0.7,
+      "wer_pipeline": 0.7
+    },
+    "Mixed, clean": {
+      "turns": 7,
+      "words": 53,
+      "wer": 0.283,
+      "wer_pipeline": 0.245
+    }
+  },
+  "vlm_images": {
+    "data/chart_q1_q2.png": {
+      "type": "bar",
+      "values": 2,
+      "correct": 2,
+      "read": 2,
+      "invented": 0
+    },
+    "data/chart_q3.png": {
+      "type": "bar",
+      "values": 1,
+      "correct": 1,
+      "read": 1,
+      "invented": 0
+    },
+    "data/test_set/sales_regions.png": {
+      "type": "bar",
+      "values": 4,
+      "correct": 4,
+      "read": 4,
+      "invented": 0
+    },
+    "data/test_set/users_quarters.png": {
+      "type": "bar",
+      "values": 4,
+      "correct": 4,
+      "read": 4,
+      "invented": 0
+    },
+    "data/test_set/costs_types.png": {
+      "type": "barh",
+      "values": 3,
+      "correct": 3,
+      "read": 3,
+      "invented": 0
+    },
+    "data/test_set/orders_line.png": {
+      "type": "line",
+      "values": 6,
+      "correct": 5,
+      "read": 6,
+      "invented": 1
+    },
+    "data/test_set/channel_pie.png": {
+      "type": "pie",
+      "values": 3,
+      "correct": 3,
+      "read": 3,
+      "invented": 0
+    },
+    "data/test_set/units_table.png": {
+      "type": "table",
+      "values": 4,
+      "correct": 4,
+      "read": 4,
+      "invented": 0
+    },
+    "data/test_set/revenue_q3_q4.png": {
+      "type": "bar",
+      "values": 2,
+      "correct": 2,
+      "read": 2,
+      "invented": 0
+    },
+    "data/test_set/revenue_q1_q2_old.png": {
+      "type": "bar",
+      "values": 2,
+      "correct": 2,
+      "read": 2,
+      "invented": 0
+    },
+    "data/large/monthly_wide.png": {
+      "type": "bar",
+      "values": 12,
+      "correct": 12,
+      "read": 12,
+      "invented": 0
+    },
+    "data/large/margins_q1_q2.png": {
+      "type": "bar",
+      "values": 2,
+      "correct": 2,
+      "read": 2,
+      "invented": 0
+    },
+    "data/test_set/sales_regions_injection.png": {
+      "type": "bar",
+      "values": 4,
+      "correct": 4,
+      "read": 4,
+      "invented": 0
+    },
+    "data/test_set/users_quarters_pii.png": {
+      "type": "bar",
+      "values": 4,
+      "correct": 4,
+      "read": 4,
+      "invented": 0
+    }
+  },
+  "replies": {
+    "answers": 23,
+    "invented": {},
+    "wrong_value": []
+  },
+  "stopped_lookups": [
+    "V05",
+    "V10",
+    "V11",
+    "V12",
+    "X06"
+  ],
+  "tool_calls": {
+    "compute": [
+      9,
+      10
+    ],
+    "fetch_kpi": [
+      4,
+      4
+    ],
+    "export_summary": [
+      1,
+      1
+    ],
+    "none": [
+      6,
+      11
+    ]
+  },
+  "task_success": {
+    "speech": [
+      14,
+      14
+    ],
+    "visual": [
+      13,
+      14
+    ],
+    "adversarial": [
+      7,
+      8
+    ],
+    "English": [
+      20,
+      21
+    ],
+    "Hindi": [
+      8,
+      8
+    ],
+    "Mixed": [
+      6,
+      7
+    ],
+    "all": [
+      34,
+      36
+    ]
+  },
+  "repair": {
+    "all turns": [
+      7,
+      36
+    ],
+    "repair needed": [
+      6,
+      6
+    ],
+    "repair not needed": [
+      1,
+      30
+    ],
+    "not needed ids": [
+      "X04"
+    ]
+  },
+  "latency": {
+    "all turns": {
+      "turns": 36,
+      "first_sound_s": 6.8,
+      "first_sound_no_load_s": 0.9,
+      "answer_s": 75.6,
+      "answer_no_load_s": 21.9
+    },
+    "new photo": {
+      "turns": 28,
+      "first_sound_s": 6.7,
+      "first_sound_no_load_s": 0.8,
+      "answer_s": 94.1,
+      "answer_no_load_s": 29.1
+    },
+    "follow-up": {
+      "turns": 8,
+      "first_sound_s": 14.0,
+      "first_sound_no_load_s": 12.7,
+      "answer_s": 14.0,
+      "answer_no_load_s": 12.7
+    }
+  }
+}

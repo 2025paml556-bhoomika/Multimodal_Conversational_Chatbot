@@ -55,6 +55,7 @@ CASES = {
     "q_profit_q3_mix": ("Q3 का profit कितना है?", "hi-en", None, 'fetch_kpi("profit", "Q3")'),
     "q_two_charts_en": ("Is this worse than the earlier chart?", "en", 60, 'compute("150 - 90")'),
     "q_two_charts_hi": ("क्या यह पहले वाले चार्ट से खराब है?", "hi", 60, 'compute("150 - 90")'),
+    "q_export_en": ("Export this as a PDF.", "en", None, 'export_summary("pdf")'),
     "q_two_charts_mix": ("क्या यह previous chart से worse है?", "hi-en", 60, 'compute("150 - 90")'),
 }
 SPEECH.update({

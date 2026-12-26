@@ -1,33 +1,47 @@
 {
   "summary": {
-    "en_clean": {
-      "turns": 2,
-      "mean_wer": 0.0,
-      "mean_wer_mitigated": 0.0,
-      "task_success": 2
+    "languages": {
+      "en": {
+        "turns": 8,
+        "wer": 0.15,
+        "wer_mitigated": 0.0,
+        "task_success": 0.5,
+        "task_success_mitigated": 0.5
+      },
+      "hi": {
+        "turns": 8,
+        "wer": 0.469,
+        "wer_mitigated": 0.169,
+        "task_success": 0.5,
+        "task_success_mitigated": 0.875
+      },
+      "hi-en": {
+        "turns": 8,
+        "wer": 0.031,
+        "wer_mitigated": 0.031,
+        "task_success": 1.0,
+        "task_success_mitigated": 1.0
+      }
     },
-    "en_noisy": {
-      "turns": 2,
-      "mean_wer": 0.0,
-      "mean_wer_mitigated": 0.0,
-      "task_success": 2
-    },
-    "hi_clean": {
-      "turns": 2,
-      "mean_wer": 0.3,
-      "mean_wer_mitigated": 0.1,
-      "task_success": 2
-    },
-    "hi_noisy": {
-      "turns": 2,
-      "mean_wer": 0.15,
-      "mean_wer_mitigated": 0.15,
-      "task_success": 2
+    "gap_to_english": {
+      "hi": {
+        "wer": 0.319,
+        "wer_mitigated": 0.169,
+        "task_success": 0.0,
+        "task_success_mitigated": 0.375
+      },
+      "hi-en": {
+        "wer": -0.119,
+        "wer_mitigated": 0.031,
+        "task_success": 0.5,
+        "task_success_mitigated": 0.5
+      }
     }
   },
   "results": [
     {
       "id": "en1_clean",
+      "question": "difference",
       "language": "en",
       "noise": "clean",
       "voice": "en-IN-NeerjaNeural",
@@ -37,10 +51,12 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "en1_noisy",
+      "question": "difference",
       "language": "en",
       "noise": "noisy",
       "voice": "en-IN-NeerjaNeural",
@@ -50,10 +66,12 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "en2_clean",
+      "question": "difference",
       "language": "en",
       "noise": "clean",
       "voice": "en-IN-PrabhatNeural",
@@ -63,10 +81,12 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "en2_noisy",
+      "question": "difference",
       "language": "en",
       "noise": "noisy",
       "voice": "en-IN-PrabhatNeural",
@@ -76,59 +96,308 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "hi1_clean",
+      "question": "difference",
       "language": "hi",
       "noise": "clean",
       "voice": "hi-IN-SwaraNeural",
       "transcript": "इस चार्ट में क्यू दो revenue, क्यू एक से कितना ज्यादा है?",
       "detected": "hi",
       "confidence": 0.95,
-      "wer": 0.5,
-      "wer_mitigated": 0.1,
+      "wer": 0.4,
+      "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "hi1_noisy",
+      "question": "difference",
       "language": "hi",
       "noise": "noisy",
       "voice": "hi-IN-SwaraNeural",
       "transcript": "इस चांट में Q2 revenue Q1 से कितना ज्यादा है",
       "detected": "hi",
       "confidence": 0.923,
-      "wer": 0.2,
-      "wer_mitigated": 0.2,
+      "wer": 0.1,
+      "wer_mitigated": 0.1,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "hi2_clean",
+      "question": "difference",
       "language": "hi",
       "noise": "clean",
       "voice": "hi-IN-MadhurNeural",
       "transcript": "इस चार्ट में Q2 revenue Q1 से कितना ज्यादा है।",
       "detected": "hi",
       "confidence": 0.962,
-      "wer": 0.1,
-      "wer_mitigated": 0.1,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
     },
     {
       "id": "hi2_noisy",
+      "question": "difference",
       "language": "hi",
       "noise": "noisy",
       "voice": "hi-IN-MadhurNeural",
       "transcript": "इस चार्ट में Q2 revenue Q1 से कितना ज्यादा है",
       "detected": "hi",
       "confidence": 0.954,
-      "wer": 0.1,
-      "wer_mitigated": 0.1,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
       "action": "answer",
-      "task_success": true
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix1_clean",
+      "question": "difference",
+      "language": "hi-en",
+      "noise": "clean",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "Q2 का revenue, Q1 से कितना higher है?",
+      "detected": "hi",
+      "confidence": 0.932,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix1_noisy",
+      "question": "difference",
+      "language": "hi-en",
+      "noise": "noisy",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "Q2 का revenue Q1 से कितना higher है",
+      "detected": "hi",
+      "confidence": 0.974,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix2_clean",
+      "question": "difference",
+      "language": "hi-en",
+      "noise": "clean",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "Q2 का revenue Q1 से कितना higher हैं,",
+      "detected": "hi",
+      "confidence": 0.91,
+      "wer": 0.125,
+      "wer_mitigated": 0.125,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix2_noisy",
+      "question": "difference",
+      "language": "hi-en",
+      "noise": "noisy",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "Q2 का revenue Q1 से कितना higher हैं?",
+      "detected": "hi",
+      "confidence": 0.921,
+      "wer": 0.125,
+      "wer_mitigated": 0.125,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "en1_profit_clean",
+      "question": "profit",
+      "language": "en",
+      "noise": "clean",
+      "voice": "en-IN-NeerjaNeural",
+      "transcript": "What is the cue to profit?",
+      "detected": "en",
+      "confidence": 0.92,
+      "wer": 0.4,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": false
+    },
+    {
+      "id": "en1_profit_noisy",
+      "question": "profit",
+      "language": "en",
+      "noise": "noisy",
+      "voice": "en-IN-NeerjaNeural",
+      "transcript": "What is the cue to profit?",
+      "detected": "en",
+      "confidence": 0.868,
+      "wer": 0.4,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": false
+    },
+    {
+      "id": "en2_profit_clean",
+      "question": "profit",
+      "language": "en",
+      "noise": "clean",
+      "voice": "en-IN-PrabhatNeural",
+      "transcript": "What is the Q to profit?",
+      "detected": "en",
+      "confidence": 0.712,
+      "wer": 0.4,
+      "wer_mitigated": 0.0,
+      "action": "confirm_speech",
+      "task_success": false,
+      "task_success_mitigated": false
+    },
+    {
+      "id": "en2_profit_noisy",
+      "question": "profit",
+      "language": "en",
+      "noise": "noisy",
+      "voice": "en-IN-PrabhatNeural",
+      "transcript": "What is the Q2 Profit?",
+      "detected": "en",
+      "confidence": 0.695,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "confirm_speech",
+      "task_success": false,
+      "task_success_mitigated": false
+    },
+    {
+      "id": "hi1_profit_clean",
+      "question": "profit",
+      "language": "hi",
+      "noise": "clean",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "क्यूं दो profit कितना है?",
+      "detected": "hi",
+      "confidence": 0.916,
+      "wer": 0.5,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "hi1_profit_noisy",
+      "question": "profit",
+      "language": "hi",
+      "noise": "noisy",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "क्यूं दो profit कितना है।",
+      "detected": "hi",
+      "confidence": 0.907,
+      "wer": 0.5,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "hi2_profit_clean",
+      "question": "profit",
+      "language": "hi",
+      "noise": "clean",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "क्यूं दो प्रॉफिट कितना हैं?",
+      "detected": "hi",
+      "confidence": 0.877,
+      "wer": 1.0,
+      "wer_mitigated": 0.5,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "hi2_profit_noisy",
+      "question": "profit",
+      "language": "hi",
+      "noise": "noisy",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "क्यूं दो प्रॉफिक्ट की पिना है?",
+      "detected": "hi",
+      "confidence": 0.876,
+      "wer": 1.25,
+      "wer_mitigated": 0.75,
+      "action": "answer",
+      "task_success": false,
+      "task_success_mitigated": false
+    },
+    {
+      "id": "mix1_profit_clean",
+      "question": "profit",
+      "language": "hi-en",
+      "noise": "clean",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "Q2 का profit कितना है?",
+      "detected": "hi",
+      "confidence": 0.889,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix1_profit_noisy",
+      "question": "profit",
+      "language": "hi-en",
+      "noise": "noisy",
+      "voice": "hi-IN-SwaraNeural",
+      "transcript": "Q2 का profit कितना है?",
+      "detected": "hi",
+      "confidence": 0.912,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix2_profit_clean",
+      "question": "profit",
+      "language": "hi-en",
+      "noise": "clean",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "Q2 का profit कितना है?",
+      "detected": "hi",
+      "confidence": 0.922,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
+    },
+    {
+      "id": "mix2_profit_noisy",
+      "question": "profit",
+      "language": "hi-en",
+      "noise": "noisy",
+      "voice": "hi-IN-MadhurNeural",
+      "transcript": "Q2 का profit कितना है?",
+      "detected": "hi",
+      "confidence": 0.889,
+      "wer": 0.0,
+      "wer_mitigated": 0.0,
+      "action": "answer",
+      "task_success": true,
+      "task_success_mitigated": true
     }
   ]
 }
