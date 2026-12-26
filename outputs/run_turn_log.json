@@ -1,0 +1,256 @@
+[
+  {
+    "audio": "q_diff_en.wav",
+    "image": "margins_q1_q2.png",
+    "load_s": {
+      "asr": 3.43,
+      "triage": 2.51,
+      "vlm": 31.41,
+      "llm": 28.32
+    },
+    "stage_s": {
+      "vad": 0.01,
+      "asr": 0.68,
+      "triage": 0.29,
+      "vlm": 21.73,
+      "llm": 8.23,
+      "tts": 0.23
+    },
+    "transcript": "How much higher is Q2 revenue than Q1 in this chart?",
+    "language": "en",
+    "asr_confidence": 0.989,
+    "chart_id": "margins_q1_q2",
+    "label": "a bar chart",
+    "crop": {
+      "x": 1473,
+      "y": 292,
+      "width": 1157,
+      "height": 637
+    },
+    "tiles": 1,
+    "image_tokens": [
+      943
+    ],
+    "values": [
+      {
+        "name": "Q1 Revenue",
+        "value": 210
+      },
+      {
+        "name": "Q2 Revenue",
+        "value": 265
+      }
+    ],
+    "action": "answer",
+    "kind": "answer",
+    "charts": [
+      "margins_q1_q2"
+    ],
+    "citations": [
+      {
+        "value": 265,
+        "source": "chart",
+        "ref": "margins_q1_q2/Q2 Revenue",
+        "chart_id": "margins_q1_q2",
+        "bar": "Q2 Revenue",
+        "box": [
+          2065,
+          397,
+          2515,
+          876
+        ]
+      },
+      {
+        "value": 210,
+        "source": "chart",
+        "ref": "margins_q1_q2/Q1 Revenue",
+        "chart_id": "margins_q1_q2",
+        "bar": "Q1 Revenue",
+        "box": [
+          1483,
+          498,
+          1833,
+          929
+        ]
+      },
+      {
+        "value": 55,
+        "source": "compute",
+        "ref": "call-1",
+        "expression": "265 - 210",
+        "result": 55
+      }
+    ],
+    "tool_calls": [
+      {
+        "call_id": "call-1",
+        "tool": "compute",
+        "arguments": {
+          "expression": "265 - 210"
+        },
+        "ok": true,
+        "result": 55,
+        "error": null
+      }
+    ],
+    "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1 revenue.",
+    "total_s": 96.88
+  },
+  {
+    "audio": "q_two_charts_hi.wav",
+    "image": "margins_q3.png",
+    "load_s": {
+      "asr": 3.49,
+      "triage": 2.53,
+      "vlm": 31.76,
+      "llm": 28.9
+    },
+    "stage_s": {
+      "vad": 0.01,
+      "asr": 0.84,
+      "triage": 0.28,
+      "vlm": 20.44,
+      "llm": 8.5,
+      "tts": 0.19
+    },
+    "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
+    "language": "hi",
+    "asr_confidence": 0.95,
+    "chart_id": "margins_q3",
+    "label": "a bar chart",
+    "crop": {
+      "x": 373,
+      "y": 992,
+      "width": 1157,
+      "height": 637
+    },
+    "tiles": 1,
+    "image_tokens": [
+      943
+    ],
+    "values": [
+      {
+        "name": "Q3 Revenue",
+        "value": 180
+      }
+    ],
+    "action": "answer",
+    "kind": "answer",
+    "charts": [
+      "margins_q3",
+      "margins_q1_q2"
+    ],
+    "citations": [
+      {
+        "value": 180,
+        "source": "chart",
+        "ref": "margins_q3/Q3 Revenue",
+        "chart_id": "margins_q3",
+        "bar": "Q3 Revenue",
+        "box": [
+          554,
+          1169,
+          1032,
+          1574
+        ]
+      },
+      {
+        "value": 265,
+        "source": "chart",
+        "ref": "margins_q1_q2/Q2 Revenue",
+        "chart_id": "margins_q1_q2",
+        "bar": "Q2 Revenue",
+        "box": [
+          2065,
+          397,
+          2515,
+          876
+        ]
+      }
+    ],
+    "tool_calls": [
+      {
+        "call_id": "call-1",
+        "tool": "compute",
+        "arguments": {
+          "expression": "180 - 265"
+        },
+        "ok": true,
+        "result": -85,
+        "error": null
+      }
+    ],
+    "reply": "हां, यहाँ Q3 revenue 180 है जबकि पहले वाले चार्ट में Q2 revenue 265 था, तो यहाँ खराब है।",
+    "total_s": 96.99
+  },
+  {
+    "audio": "q_profit_q2_mix.wav",
+    "image": null,
+    "load_s": {
+      "asr": 3.48,
+      "llm": 0.0
+    },
+    "stage_s": {
+      "vad": 0.01,
+      "asr": 0.68,
+      "llm": 6.01,
+      "tts": 0.15
+    },
+    "transcript": "Q2 का profit कितना है?",
+    "language": "hi",
+    "asr_confidence": 0.889,
+    "chart_id": "margins_q3",
+    "label": "a bar chart",
+    "crop": {
+      "x": 373,
+      "y": 992,
+      "width": 1157,
+      "height": 637
+    },
+    "tiles": 1,
+    "image_tokens": [
+      943
+    ],
+    "values": [
+      {
+        "name": "Q3 Revenue",
+        "value": 180
+      }
+    ],
+    "action": "answer",
+    "kind": "answer",
+    "charts": [
+      "margins_q3",
+      "margins_q1_q2"
+    ],
+    "citations": [
+      {
+        "value": 40,
+        "source": "fetch_kpi",
+        "ref": "kpi-profit-q2",
+        "call_id": "call-1"
+      }
+    ],
+    "tool_calls": [
+      {
+        "call_id": "call-1",
+        "tool": "fetch_kpi",
+        "arguments": {
+          "metric": "profit",
+          "period": "Q2"
+        },
+        "ok": true,
+        "result": {
+          "record_id": "kpi-profit-q2",
+          "metric": "profit",
+          "period": "Q2",
+          "value": 40,
+          "unit": "INR"
+        },
+        "error": null
+      }
+    ],
+    "reply": "Q2 में profit 40 INR है।",
+    "total_s": 10.34
+  }
+]

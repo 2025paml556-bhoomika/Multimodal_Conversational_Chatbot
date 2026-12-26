@@ -23,11 +23,11 @@ flowchart TD
     end
 
     subgraph S3 [3. Triage]
-        TRIAGE[CLIP scores the image against fixed labels]
+        TRIAGE[CLIP scores the image. The stage finds the crop on a plain background]
     end
 
     subgraph S4 [4. VLM]
-        VLM[VLM lists only visible bars, values, and boxes]
+        VLM[VLM reads the crop, or tiles of it, within 1280 image tokens per call]
     end
 
     subgraph S5 [5. LLM and ReAct]
@@ -75,10 +75,21 @@ flowchart TD
 |---|---|---|---|---|
 | 1. VAD | Audio file or microphone WAV | Find speech start and end | Speech segments | No speech: ask the user to speak again |
 | 2. ASR | Speech segments | Transcribe. Set or detect Hindi or English | Transcript, language, confidence | Low confidence: confirm. Two failures: show buttons |
-| 3. Triage | Chart, cat photo, or a new upload | Score fixed labels with CLIP | Label, score, `in_scope`, crop flag | Out of scope or blurry: do not call the VLM |
+| 3. Triage | Chart, cat photo, or a new upload | Score fixed labels with CLIP. Find the content box on a plain background | Label, score, `in_scope`, crop box and reason | Out of scope or blurry: do not call the VLM |
 | 4. VLM | In-scope image, cropped or tiled | Describe only visible marks. Return boxes | Values, boxes, description | Missing value: ask. Do not guess. Do not calculate |
 | 5. LLM and tools | Transcript, VLM values, `kpi.json` | ReAct loop. Validate JSON with Pydantic | Tool trace, reply text, citations | No evidence: ask. Arithmetic only in `compute` |
 | 6. Reply | Reply text and citations | Draw the screen. Speak the gist | Marked chart, table, WAV audio | Spoken reply is longer than two sentences: shorten it |
+
+## Crop, tiles and token budget
+
+- **Budget:** one VLM call gets at most 1280 image tokens (`VLM_MAX_IMAGE_TOKENS`). One token covers 28 x 28 pixels.
+- **Crop:** the content box on a plain background, plus 4% padding. The full image is kept when the background is not plain or the margins are small.
+- **Tiles:** a bar chart, line chart or table that is over the budget after the crop is cut into overlapping tiles. Each box gets the tile offset. A pie chart is not cut.
+- **Hidden text:** this check reads the full image, not the crop.
+
+## One turn on new files
+
+`run_turn(audio_path, image_path, state)` runs the stages in this order. `state` keeps the charts, so a follow-up question does not read an image again. `use_model` frees other models only when the GPU has too little free memory.
 
 ## Tool boundary
 

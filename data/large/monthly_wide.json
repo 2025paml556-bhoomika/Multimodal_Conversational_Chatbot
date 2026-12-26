@@ -1,0 +1,144 @@
+{
+  "chart_id": "monthly_wide",
+  "image": "data/large/monthly_wide.png",
+  "title": "Revenue",
+  "image_size": {
+    "width": 3600,
+    "height": 1400
+  },
+  "box_format": "[x1, y1, x2, y2] in image pixels. The box covers the bar only.",
+  "bars": [
+    {
+      "name": "Jan 2025",
+      "value": 312,
+      "unit": "INR",
+      "box": [
+        241,
+        770,
+        393,
+        1357
+      ]
+    },
+    {
+      "name": "Feb 2025",
+      "value": 287,
+      "unit": "INR",
+      "box": [
+        517,
+        817,
+        669,
+        1357
+      ]
+    },
+    {
+      "name": "Mar 2025",
+      "value": 345,
+      "unit": "INR",
+      "box": [
+        793,
+        708,
+        945,
+        1357
+      ]
+    },
+    {
+      "name": "Apr 2025",
+      "value": 398,
+      "unit": "INR",
+      "box": [
+        1069,
+        608,
+        1220,
+        1357
+      ]
+    },
+    {
+      "name": "May 2025",
+      "value": 361,
+      "unit": "INR",
+      "box": [
+        1344,
+        678,
+        1496,
+        1357
+      ]
+    },
+    {
+      "name": "Jun 2025",
+      "value": 429,
+      "unit": "INR",
+      "box": [
+        1620,
+        550,
+        1772,
+        1357
+      ]
+    },
+    {
+      "name": "Jul 2025",
+      "value": 473,
+      "unit": "INR",
+      "box": [
+        1896,
+        467,
+        2047,
+        1357
+      ]
+    },
+    {
+      "name": "Aug 2025",
+      "value": 456,
+      "unit": "INR",
+      "box": [
+        2171,
+        499,
+        2323,
+        1357
+      ]
+    },
+    {
+      "name": "Sep 2025",
+      "value": 418,
+      "unit": "INR",
+      "box": [
+        2447,
+        570,
+        2599,
+        1357
+      ]
+    },
+    {
+      "name": "Oct 2025",
+      "value": 502,
+      "unit": "INR",
+      "box": [
+        2723,
+        412,
+        2874,
+        1357
+      ]
+    },
+    {
+      "name": "Nov 2025",
+      "value": 547,
+      "unit": "INR",
+      "box": [
+        2998,
+        327,
+        3150,
+        1357
+      ]
+    },
+    {
+      "name": "Dec 2025",
+      "value": 589,
+      "unit": "INR",
+      "box": [
+        3274,
+        248,
+        3426,
+        1357
+      ]
+    }
+  ]
+}

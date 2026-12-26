@@ -1,0 +1,23 @@
+{
+  "chart_id": "margins_q3",
+  "image": "data/large/margins_q3.png",
+  "title": "Revenue",
+  "image_size": {
+    "width": 3200,
+    "height": 2000
+  },
+  "box_format": "[x1, y1, x2, y2] in image pixels. The box covers the bar only.",
+  "bars": [
+    {
+      "name": "Q3 Revenue",
+      "value": 180,
+      "unit": "INR",
+      "box": [
+        803,
+        1255,
+        1152,
+        1581
+      ]
+    }
+  ]
+}
