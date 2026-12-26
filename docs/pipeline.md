@@ -36,7 +36,8 @@ flowchart TD
     end
 
     subgraph S6 [6. Reply]
-        SCREEN[Screen shows marked chart, citations, and a table]
+        MODE{Output mode from context}
+        SCREEN[Screen shows the parts of that mode, plus citations]
         TTS[TTS speaks at most two sentences]
     end
 
@@ -47,7 +48,8 @@ flowchart TD
 
     TRIAGE -->|label and score| SCOPE{In scope and clear?}
     SCOPE -->|no| R2[Repair: ask for a chart or a new photo]
-    SCOPE -->|yes| VLM
+    SCOPE -->|yes, new photo| ACK[Say: got your chart, checking]
+    ACK --> VLM
     VLM -->|visible values and boxes| IN_RAIL
 
     IN_RAIL{Input rail: injection or PII?}
@@ -62,7 +64,8 @@ flowchart TD
 
     LLM -->|reply text and evidence| OUT_RAIL{Output rail}
     OUT_RAIL -->|fail| STOP
-    OUT_RAIL -->|pass| SCREEN
+    OUT_RAIL -->|pass| MODE
+    MODE -->|marked chart, comparison, record, table, confirm, buttons or message| SCREEN
     OUT_RAIL -->|pass| TTS
 
     R1 --> U1
@@ -78,7 +81,21 @@ flowchart TD
 | 3. Triage | Chart, cat photo, or a new upload | Score fixed labels with CLIP. Find the content box on a plain background | Label, score, `in_scope`, crop box and reason | Out of scope or blurry: do not call the VLM |
 | 4. VLM | In-scope image, cropped or tiled | Describe only visible marks. Return boxes | Values, boxes, description | Missing value: ask. Do not guess. Do not calculate |
 | 5. LLM and tools | Transcript, VLM values, `kpi.json` | ReAct loop. Validate JSON with Pydantic | Tool trace, reply text, citations | No evidence: ask. Arithmetic only in `compute` |
-| 6. Reply | Reply text and citations | Draw the screen. Speak the gist | Marked chart, table, WAV audio | Spoken reply is longer than two sentences: shorten it |
+| 6. Reply | Reply text and citations | Pick the output mode. Draw the screen. Speak the gist | Screen for the mode, WAV audio | Spoken reply is longer than two sentences: shorten it |
+
+## Output mode
+
+`choose_output_mode` picks the screen. The first rule that matches wins. The turn log saves the mode and its reason. Every mode is also spoken.
+
+| Mode | Context | Screen |
+|---|---|---|
+| `buttons` | Voice input is off after two unclear turns | Image, message and question buttons |
+| `confirm` | An export waits for approval | Values to export. The Confirm and Cancel control is separate |
+| `comparison` | The answer cites two charts | Both marked charts and one table |
+| `marked_chart` | The answer cites one chart | That marked chart and its table |
+| `record` | The answer cites KPI data and no chart | KPI record table, no chart |
+| `table` | The answer cites only a calculation | Table of the chart values, no marks |
+| `message` | A repair, a refusal, a question to the user, or an answer without evidence | Current image and message |
 
 ## Crop, tiles and token budget
 
@@ -90,6 +107,8 @@ flowchart TD
 ## One turn on new files
 
 `run_turn(audio_path, image_path, state)` runs the stages in this order. `state` keeps the charts, so a follow-up question does not read an image again. `use_model` frees other models only when the GPU has too little free memory.
+
+When triage accepts a new photo, the bot shows and plays a short acknowledgement before the VLM starts. A blurry photo, an image that is not a chart and a chart that was already read get none. The log saves the text as `ack` and the time as `ack_s`. The bot does not support barge-in.
 
 ## Tool boundary
 

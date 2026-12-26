@@ -3,18 +3,18 @@
     "audio": "q_diff_en.wav",
     "image": "margins_q1_q2.png",
     "load_s": {
-      "asr": 3.52,
-      "triage": 2.56,
-      "vlm": 31.94,
-      "llm": 28.92
+      "asr": 2.53,
+      "triage": 2.68,
+      "vlm": 31.32,
+      "llm": 28.83
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.74,
-      "triage": 0.28,
-      "vlm": 22.49,
-      "llm": 10.6,
-      "tts": 0.2
+      "asr": 0.89,
+      "triage": 0.43,
+      "vlm": 22.27,
+      "llm": 9.62,
+      "tts": 0.72
     },
     "transcript": "How much higher is Q2 revenue than Q1 in this chart?",
     "language": "en",
@@ -133,24 +133,24 @@
       }
     ],
     "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1.",
-    "total_s": 101.3
+    "total_s": 99.35
   },
   {
     "audio": "q_two_charts_hi.wav",
     "image": "margins_q3.png",
     "load_s": {
-      "asr": 3.55,
-      "triage": 2.51,
-      "vlm": 31.12,
-      "llm": 28.75
+      "asr": 0.0,
+      "triage": 0.0,
+      "vlm": 32.75,
+      "llm": 29.45
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.85,
-      "triage": 0.29,
-      "vlm": 20.69,
-      "llm": 15.63,
-      "tts": 0.2
+      "asr": 0.66,
+      "triage": 0.25,
+      "vlm": 20.38,
+      "llm": 23.81,
+      "tts": 0.27
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
     "language": "hi",
@@ -191,6 +191,31 @@
         "thought": "जवाब के लिए सभी संख्याएँ मिल गई हैं।",
         "action": {
           "final": "हां, इस चार्ट में Q2 revenue 265 है और पहले वाले चार्ट में Q3 revenue 180 था, यानी यह 85 ज्यादा है।",
+          "citations": [
+            {
+              "value": 265,
+              "source": "chart",
+              "ref": "margins_q1_q2/Q2 Revenue"
+            },
+            {
+              "value": 180,
+              "source": "chart",
+              "ref": "margins_q3/Q3 Revenue"
+            },
+            {
+              "value": 85,
+              "source": "compute",
+              "ref": "call-1"
+            }
+          ]
+        },
+        "observation": "Observation: the answer does not match its evidence: 265 is the value of Q2 Revenue of the earlier chart, but the answer puts it in the current chart; 180 is the value of Q3 Revenue of the current chart, but the answer puts it in the earlier chart; the current chart has 180 and the earlier chart has 265, so the current chart is lower. The current chart (margins_q3) has Q3 Revenue = 180. The earlier chart (margins_q1_q2) has Q2 Revenue = 265. The compute result call-1 is 265 - 180 = 85. Use these facts to write 'final' and 'citations' again. Do not ask the user for these values."
+      },
+      {
+        "step": 3,
+        "thought": "सही तुलना करने के लिए संख्याओं को सही चार्ट से लेना है।",
+        "action": {
+          "final": "हां, इस चार्ट में Q3 revenue 180 है और पहले वाले चार्ट में Q2 revenue 265 था, यानी यह 85 कम है।",
           "citations": [
             {
               "value": 265,
@@ -265,21 +290,21 @@
         "error": null
       }
     ],
-    "reply": "हां, इस चार्ट में Q2 revenue 265 है और पहले वाले चार्ट में Q3 revenue 180 था, यानी यह 85 ज्यादा है।",
-    "total_s": 103.63
+    "reply": "हां, इस चार्ट में Q3 revenue 180 है और पहले वाले चार्ट में Q2 revenue 265 था, यानी यह 85 कम है।",
+    "total_s": 107.63
   },
   {
     "audio": "q_profit_q2_mix.wav",
     "image": null,
     "load_s": {
-      "asr": 3.44,
+      "asr": 3.52,
       "llm": 0.0
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.67,
-      "llm": 11.6,
-      "tts": 0.17
+      "asr": 0.68,
+      "llm": 10.61,
+      "tts": 0.15
     },
     "transcript": "Q2 का profit कितना है?",
     "language": "hi",
@@ -366,6 +391,6 @@
       }
     ],
     "reply": "Q2 में profit 40 INR है।",
-    "total_s": 15.89
+    "total_s": 14.98
   }
 ]
