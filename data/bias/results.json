@@ -6,21 +6,24 @@
         "wer": 0.15,
         "wer_mitigated": 0.0,
         "task_success": 0.5,
-        "task_success_mitigated": 0.5
+        "task_success_mitigated": 0.75,
+        "asked_to_confirm": 0.25
       },
       "hi": {
         "turns": 8,
         "wer": 0.469,
         "wer_mitigated": 0.169,
         "task_success": 0.5,
-        "task_success_mitigated": 0.875
+        "task_success_mitigated": 0.875,
+        "asked_to_confirm": 0.0
       },
       "hi-en": {
         "turns": 8,
         "wer": 0.031,
         "wer_mitigated": 0.031,
         "task_success": 1.0,
-        "task_success_mitigated": 1.0
+        "task_success_mitigated": 1.0,
+        "asked_to_confirm": 0.0
       }
     },
     "gap_to_english": {
@@ -28,13 +31,15 @@
         "wer": 0.319,
         "wer_mitigated": 0.169,
         "task_success": 0.0,
-        "task_success_mitigated": 0.375
+        "task_success_mitigated": 0.125,
+        "asked_to_confirm": -0.25
       },
       "hi-en": {
         "wer": -0.119,
         "wer_mitigated": 0.031,
         "task_success": 0.5,
-        "task_success_mitigated": 0.5
+        "task_success_mitigated": 0.25,
+        "asked_to_confirm": -0.25
       }
     }
   },
@@ -51,6 +56,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -66,6 +72,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -81,6 +88,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -96,6 +104,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -111,6 +120,7 @@
       "wer": 0.4,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -126,6 +136,7 @@
       "wer": 0.1,
       "wer_mitigated": 0.1,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -141,6 +152,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -156,6 +168,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -171,6 +184,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -186,6 +200,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -201,6 +216,7 @@
       "wer": 0.125,
       "wer_mitigated": 0.125,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -216,6 +232,7 @@
       "wer": 0.125,
       "wer_mitigated": 0.125,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -231,8 +248,9 @@
       "wer": 0.4,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
-      "task_success_mitigated": false
+      "task_success_mitigated": true
     },
     {
       "id": "en1_profit_noisy",
@@ -246,8 +264,9 @@
       "wer": 0.4,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
-      "task_success_mitigated": false
+      "task_success_mitigated": true
     },
     {
       "id": "en2_profit_clean",
@@ -261,6 +280,7 @@
       "wer": 0.4,
       "wer_mitigated": 0.0,
       "action": "confirm_speech",
+      "asked_to_confirm": true,
       "task_success": false,
       "task_success_mitigated": false
     },
@@ -276,6 +296,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "confirm_speech",
+      "asked_to_confirm": true,
       "task_success": false,
       "task_success_mitigated": false
     },
@@ -291,6 +312,7 @@
       "wer": 0.5,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
       "task_success_mitigated": true
     },
@@ -306,6 +328,7 @@
       "wer": 0.5,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
       "task_success_mitigated": true
     },
@@ -321,6 +344,7 @@
       "wer": 1.0,
       "wer_mitigated": 0.5,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
       "task_success_mitigated": true
     },
@@ -336,6 +360,7 @@
       "wer": 1.25,
       "wer_mitigated": 0.75,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": false,
       "task_success_mitigated": false
     },
@@ -351,6 +376,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -366,6 +392,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -381,6 +408,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     },
@@ -396,6 +424,7 @@
       "wer": 0.0,
       "wer_mitigated": 0.0,
       "action": "answer",
+      "asked_to_confirm": false,
       "task_success": true,
       "task_success_mitigated": true
     }

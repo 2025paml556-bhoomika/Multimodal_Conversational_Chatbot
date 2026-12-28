@@ -212,23 +212,23 @@
     "all turns": {
       "turns": 36,
       "first_sound_s": 6.8,
-      "first_sound_no_load_s": 0.9,
-      "answer_s": 75.6,
-      "answer_no_load_s": 21.9
+      "first_sound_no_load_s": 0.7,
+      "answer_s": 76.3,
+      "answer_no_load_s": 18.5
     },
     "new photo": {
       "turns": 28,
-      "first_sound_s": 6.7,
-      "first_sound_no_load_s": 0.8,
-      "answer_s": 94.1,
-      "answer_no_load_s": 29.1
+      "first_sound_s": 5.6,
+      "first_sound_no_load_s": 0.7,
+      "answer_s": 90.0,
+      "answer_no_load_s": 24.0
     },
     "follow-up": {
       "turns": 8,
-      "first_sound_s": 14.0,
-      "first_sound_no_load_s": 12.7,
-      "answer_s": 14.0,
-      "answer_no_load_s": 12.7
+      "first_sound_s": 12.6,
+      "first_sound_no_load_s": 9.5,
+      "answer_s": 12.6,
+      "answer_no_load_s": 9.5
     }
   }
 }

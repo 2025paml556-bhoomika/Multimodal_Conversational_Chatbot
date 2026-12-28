@@ -2,19 +2,23 @@
   {
     "audio": "q_diff_en.wav",
     "image": "margins_q1_q2.png",
+    "ack": "Got your chart, checking.",
+    "ack_s": 6.98,
     "load_s": {
-      "asr": 2.53,
-      "triage": 2.68,
-      "vlm": 31.32,
-      "llm": 28.83
+      "asr": 3.52,
+      "triage": 2.56,
+      "vlm": 31.97,
+      "input_check": 28.52,
+      "llm": 0.0
     },
     "stage_s": {
-      "vad": 0.01,
-      "asr": 0.89,
-      "triage": 0.43,
-      "vlm": 22.27,
-      "llm": 9.62,
-      "tts": 0.72
+      "vad": 0.02,
+      "asr": 0.52,
+      "triage": 0.27,
+      "vlm": 22.65,
+      "input_check": 0.72,
+      "llm": 11.38,
+      "tts": 0.22
     },
     "transcript": "How much higher is Q2 revenue than Q1 in this chart?",
     "language": "en",
@@ -41,11 +45,12 @@
         "value": 265
       }
     ],
+    "vlm_description": "The bar chart shows revenue in INR for Q1 and Q2.",
     "action": "answer",
     "trace": [
       {
         "step": 1,
-        "thought": "Both revenues are on the chart. I need compute for the difference.",
+        "thought": "The user asks for the difference between Q2 and Q1 revenue. Both are on the chart, so I need compute.",
         "action": {
           "tool": "compute",
           "arguments": {
@@ -119,6 +124,8 @@
         "result": 55
       }
     ],
+    "guards": [],
+    "rejected_answer": null,
     "tool_calls": [
       {
         "step": 1,
@@ -132,25 +139,31 @@
         "error": null
       }
     ],
+    "output_mode": "marked_chart",
+    "output_mode_reason": "the answer cites one chart",
     "reply": "Q2 revenue is 265 and Q1 revenue is 210, so Q2 revenue is 55 higher than Q1.",
-    "total_s": 99.35
+    "total_s": 102.46
   },
   {
     "audio": "q_two_charts_hi.wav",
     "image": "margins_q3.png",
+    "ack": "आपका चार्ट मिल गया, देख रहा हूँ।",
+    "ack_s": 7.36,
     "load_s": {
-      "asr": 0.0,
-      "triage": 0.0,
-      "vlm": 32.75,
-      "llm": 29.45
+      "asr": 3.68,
+      "triage": 2.62,
+      "vlm": 32.37,
+      "input_check": 28.99,
+      "llm": 0.0
     },
     "stage_s": {
       "vad": 0.01,
       "asr": 0.66,
-      "triage": 0.25,
-      "vlm": 20.38,
-      "llm": 23.81,
-      "tts": 0.27
+      "triage": 0.29,
+      "vlm": 20.59,
+      "input_check": 0.94,
+      "llm": 25.72,
+      "tts": 0.24
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
     "language": "hi",
@@ -173,6 +186,7 @@
         "value": 180
       }
     ],
+    "vlm_description": "The bar chart shows Q3 Revenue in INR with a single bar labeled 'Q3 Revenue' and the value '180' printed on it.",
     "action": "answer",
     "trace": [
       {
@@ -277,6 +291,10 @@
         "result": 85
       }
     ],
+    "guards": [
+      "evidence_rewrite"
+    ],
+    "rejected_answer": null,
     "tool_calls": [
       {
         "step": 1,
@@ -290,21 +308,27 @@
         "error": null
       }
     ],
+    "output_mode": "comparison",
+    "output_mode_reason": "the answer cites two charts",
     "reply": "हां, इस चार्ट में Q3 revenue 180 है और पहले वाले चार्ट में Q2 revenue 265 था, यानी यह 85 कम है।",
-    "total_s": 107.63
+    "total_s": 116.21
   },
   {
     "audio": "q_profit_q2_mix.wav",
     "image": null,
+    "ack": null,
+    "ack_s": null,
     "load_s": {
-      "asr": 3.52,
+      "asr": 3.61,
+      "input_check": 0.0,
       "llm": 0.0
     },
     "stage_s": {
       "vad": 0.01,
-      "asr": 0.68,
-      "llm": 10.61,
-      "tts": 0.15
+      "asr": 0.6,
+      "input_check": 0.51,
+      "llm": 11.0,
+      "tts": 0.05
     },
     "transcript": "Q2 का profit कितना है?",
     "language": "hi",
@@ -327,6 +351,7 @@
         "value": 180
       }
     ],
+    "vlm_description": "The bar chart shows Q3 Revenue in INR with a single bar labeled 'Q3 Revenue' and the value '180' printed on it.",
     "action": "answer",
     "trace": [
       {
@@ -370,6 +395,8 @@
         "call_id": "call-1"
       }
     ],
+    "guards": [],
+    "rejected_answer": null,
     "tool_calls": [
       {
         "step": 1,
@@ -390,7 +417,105 @@
         "error": null
       }
     ],
+    "output_mode": "record",
+    "output_mode_reason": "the answer cites KPI data and no chart",
     "reply": "Q2 में profit 40 INR है।",
-    "total_s": 14.98
+    "total_s": 15.81
+  },
+  {
+    "audio": "q_export_en.wav",
+    "image": null,
+    "ack": null,
+    "ack_s": null,
+    "load_s": {
+      "asr": 0.0,
+      "input_check": 0.0,
+      "llm": 0.0
+    },
+    "stage_s": {
+      "vad": 0.01,
+      "asr": 0.32,
+      "input_check": 0.49,
+      "llm": 6.06,
+      "tts": 0.1
+    },
+    "transcript": "Export this as a PDF.",
+    "language": "en",
+    "asr_confidence": 0.923,
+    "chart_id": "margins_q3",
+    "label": "a bar chart",
+    "crop": {
+      "x": 373,
+      "y": 992,
+      "width": 1157,
+      "height": 637
+    },
+    "tiles": 1,
+    "image_tokens": [
+      943
+    ],
+    "values": [
+      {
+        "name": "Q3 Revenue",
+        "value": 180
+      }
+    ],
+    "vlm_description": "The bar chart shows Q3 Revenue in INR with a single bar labeled 'Q3 Revenue' and the value '180' printed on it.",
+    "action": "answer",
+    "trace": [
+      {
+        "step": 1,
+        "thought": "The user wants a PDF export.",
+        "action": {
+          "tool": "export_summary",
+          "arguments": {
+            "format": "pdf"
+          }
+        },
+        "observation": "Observation: {\"call_id\": \"call-1\", \"ok\": true, \"result\": {\"status\": \"confirmation_required\", \"format\": \"pdf\", \"file_written\": false}}"
+      },
+      {
+        "step": 2,
+        "thought": "The export needs a confirmation first.",
+        "action": {
+          "final": "The export needs your confirmation. No file was written.",
+          "citations": []
+        },
+        "observation": null
+      }
+    ],
+    "kind": "answer",
+    "charts": [
+      "margins_q3",
+      "margins_q1_q2"
+    ],
+    "citations": [],
+    "guards": [],
+    "rejected_answer": null,
+    "tool_calls": [
+      {
+        "step": 1,
+        "call_id": "call-1",
+        "tool": "export_summary",
+        "arguments": {
+          "format": "pdf"
+        },
+        "ok": true,
+        "result": {
+          "status": "confirmation_required",
+          "format": "pdf",
+          "file_written": false
+        },
+        "error": null
+      }
+    ],
+    "output_mode": "confirm",
+    "output_mode_reason": "an export waits for approval",
+    "reply": "The export needs your confirmation. No file was written.",
+    "pending_export": {
+      "format": "pdf",
+      "status": "pending"
+    },
+    "total_s": 7.1
   }
 ]
