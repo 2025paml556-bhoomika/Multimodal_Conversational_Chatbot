@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1125" font-family="Arial, sans-serif" fill="#111">
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#444"/></marker></defs>
+<rect width="1040" height="1125" fill="#fff"/>
+<polyline points="350,60 350,105" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="350,155 350,200" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="350,288 350,370" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="690,60 690,105" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="690,177 690,232" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="690,308 690,370" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="815,141 900,141" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="965,101 965,35 815,35" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="225,401 140,401" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="75,356 75,35 225,35" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="350,432 350,490" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="690,432 690,490" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="225,523 140,523" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="520,556 520,615" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="345,659 250,659" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="57,695 57,765" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="173,695 173,765" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="235,695 235,728 320,728 320,765" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="57,815 57,865" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="173,815 173,865" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="320,815 320,850" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="230,915 412,915 412,703" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="610,703 610,780" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="800,815 875,815" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="950,780 950,350 520,350 520,35 475,35" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<polyline points="540,850 540,920" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="715,850 715,920" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="785,850 785,885 957,885 957,920" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="540,1012 540,1066" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="750,1012 750,1066" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="332.1" y="74.5" width="35.8" height="15" fill="#fff"/>
+<text x="350" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="central">audio</text>
+<rect x="300.2" y="169.5" width="99.5" height="15" fill="#fff"/>
+<text x="350" y="177.0" font-size="13" text-anchor="middle" dominant-baseline="central">speech segments</text>
+<rect x="281.1" y="309.0" width="137.8" height="32" fill="#fff"/>
+<text x="350" y="316.5" font-size="13" text-anchor="middle" dominant-baseline="central">transcript, language,</text><text x="350" y="333.5" font-size="13" text-anchor="middle" dominant-baseline="central">confidence</text>
+<rect x="672.1" y="74.5" width="35.8" height="15" fill="#fff"/>
+<text x="690" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="central">image</text>
+<rect x="592.5" y="196.5" width="195.1" height="15" fill="#fff"/>
+<text x="690" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="central">in scope and sharp: image crop</text>
+<rect x="582.9" y="318.5" width="214.2" height="15" fill="#fff"/>
+<text x="690" y="326.0" font-size="13" text-anchor="middle" dominant-baseline="central">visual description, values, boxes</text>
+<rect x="826.3" y="116.5" width="61.3" height="49" fill="#fff"/>
+<text x="857" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="central">sharpness</text><text x="857" y="141.0" font-size="13" text-anchor="middle" dominant-baseline="central">&lt; 100, or</text><text x="857" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="central">no chart</text>
+<rect x="912.0" y="50.0" width="105.9" height="32" fill="#fff"/>
+<text x="965" y="57.5" font-size="13" text-anchor="middle" dominant-baseline="central">control returns:</text><text x="965" y="74.5" font-size="13" text-anchor="middle" dominant-baseline="central">new image</text>
+<rect x="148.2" y="385.0" width="67.7" height="32" fill="#fff"/>
+<text x="182" y="392.5" font-size="13" text-anchor="middle" dominant-baseline="central">confidence</text><text x="182" y="409.5" font-size="13" text-anchor="middle" dominant-baseline="central">&lt; 0.75</text>
+<rect x="22.0" y="175.5" width="105.9" height="49" fill="#fff"/>
+<text x="75" y="183.0" font-size="13" text-anchor="middle" dominant-baseline="central">control returns:</text><text x="75" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="central">new speech</text><text x="75" y="217.0" font-size="13" text-anchor="middle" dominant-baseline="central">or button</text>
+<rect x="287.5" y="453.5" width="125.0" height="15" fill="#fff"/>
+<text x="350" y="461.0" font-size="13" text-anchor="middle" dominant-baseline="central">redacted transcript</text>
+<rect x="602.0" y="453.5" width="176.0" height="15" fill="#fff"/>
+<text x="690" y="461.0" font-size="13" text-anchor="middle" dominant-baseline="central">redacted values, image text</text>
+<rect x="157.7" y="507.0" width="48.6" height="32" fill="#fff"/>
+<text x="182" y="514.5" font-size="13" text-anchor="middle" dominant-baseline="central">blocked</text><text x="182" y="531.5" font-size="13" text-anchor="middle" dominant-baseline="central">input</text>
+<rect x="438.4" y="577.5" width="163.2" height="15" fill="#fff"/>
+<text x="520" y="585.0" font-size="13" text-anchor="middle" dominant-baseline="central">transcript + chart values</text>
+<rect x="266.3" y="643.0" width="61.3" height="32" fill="#fff"/>
+<text x="297" y="650.5" font-size="13" text-anchor="middle" dominant-baseline="central">JSON</text><text x="297" y="667.5" font-size="13" text-anchor="middle" dominant-baseline="central">tool call</text>
+<rect x="23.2" y="720.5" width="67.7" height="15" fill="#fff"/>
+<text x="57" y="728.0" font-size="13" text-anchor="middle" dominant-baseline="central">expression</text>
+<rect x="118.4" y="720.5" width="93.2" height="15" fill="#fff"/>
+<text x="165" y="728.0" font-size="13" text-anchor="middle" dominant-baseline="central">metric, period</text>
+<rect x="263.9" y="720.5" width="42.2" height="15" fill="#fff"/>
+<text x="285" y="728.0" font-size="13" text-anchor="middle" dominant-baseline="central">format</text>
+<rect x="35.9" y="832.5" width="42.2" height="15" fill="#fff"/>
+<text x="57" y="840.0" font-size="13" text-anchor="middle" dominant-baseline="central">result</text>
+<rect x="136.0" y="832.5" width="74.1" height="15" fill="#fff"/>
+<text x="173" y="840.0" font-size="13" text-anchor="middle" dominant-baseline="central">record + id</text>
+<rect x="295.7" y="824.5" width="48.6" height="15" fill="#fff"/>
+<text x="320" y="832.0" font-size="13" text-anchor="middle" dominant-baseline="central">request</text>
+<rect x="375.0" y="719.0" width="74.1" height="32" fill="#fff"/>
+<text x="412" y="726.5" font-size="13" text-anchor="middle" dominant-baseline="central">redacted</text><text x="412" y="743.5" font-size="13" text-anchor="middle" dominant-baseline="central">tool result</text>
+<rect x="541.1" y="733.5" width="137.8" height="15" fill="#fff"/>
+<text x="610" y="741.0" font-size="13" text-anchor="middle" dominant-baseline="central">reply text + evidence</text>
+<rect x="808.5" y="799.0" width="55.0" height="32" fill="#fff"/>
+<text x="836" y="806.5" font-size="13" text-anchor="middle" dominant-baseline="central">no</text><text x="836" y="823.5" font-size="13" text-anchor="middle" dominant-baseline="central">evidence</text>
+<rect x="897.0" y="584.0" width="105.9" height="32" fill="#fff"/>
+<text x="950" y="591.5" font-size="13" text-anchor="middle" dominant-baseline="central">control returns:</text><text x="950" y="608.5" font-size="13" text-anchor="middle" dominant-baseline="central">new question</text>
+<rect x="488.7" y="877.5" width="118.7" height="15" fill="#fff"/>
+<text x="548" y="885.0" font-size="13" text-anchor="middle" dominant-baseline="central">reply text + boxes</text>
+<rect x="681.1" y="877.5" width="67.7" height="15" fill="#fff"/>
+<text x="715" y="885.0" font-size="13" text-anchor="middle" dominant-baseline="central">reply text</text>
+<rect x="843.0" y="877.5" width="74.1" height="15" fill="#fff"/>
+<text x="880" y="885.0" font-size="13" text-anchor="middle" dominant-baseline="central">turn record</text>
+<rect x="485.5" y="1031.5" width="125.0" height="15" fill="#fff"/>
+<text x="548" y="1039.0" font-size="13" text-anchor="middle" dominant-baseline="central">marked image, table</text>
+<rect x="732.1" y="1031.5" width="35.8" height="15" fill="#fff"/>
+<text x="750" y="1039.0" font-size="13" text-anchor="middle" dominant-baseline="central">audio</text>
+<rect x="225" y="10" width="250" height="50" rx="22" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+<text x="350.0" y="26.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">User speech</text><text x="350.0" y="43.5" font-size="14" text-anchor="middle" dominant-baseline="central">Hindi, English or mixed</text>
+<rect x="565" y="10" width="250" height="50" rx="22" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+<text x="690.0" y="26.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">User image</text><text x="690.0" y="43.5" font-size="14" text-anchor="middle" dominant-baseline="central">chart screenshot</text>
+<rect x="225" y="105" width="250" height="50" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="350.0" y="121.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">VAD</text><text x="350.0" y="138.5" font-size="14" text-anchor="middle" dominant-baseline="central">Silero VAD 6.3</text>
+<rect x="225" y="200" width="250" height="88" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="350.0" y="218.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">ASR</text><text x="350.0" y="235.5" font-size="14" text-anchor="middle" dominant-baseline="central">Whisper large-v3-turbo, 809M, fp16</text><text x="350.0" y="252.5" font-size="14" text-anchor="middle" dominant-baseline="central">Language: detected here.</text><text x="350.0" y="269.5" font-size="14" text-anchor="middle" dominant-baseline="central">Not English = Hindi</text>
+<rect x="565" y="105" width="250" height="72" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="690.0" y="124.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Triage</text><text x="690.0" y="141.0" font-size="14" text-anchor="middle" dominant-baseline="central">CLIP ViT-B/32, 151M</text><text x="690.0" y="158.0" font-size="14" text-anchor="middle" dominant-baseline="central">+ sharpness + crop box</text>
+<rect x="565" y="232" width="250" height="76" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="690.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">VLM</text><text x="690.0" y="270.0" font-size="14" text-anchor="middle" dominant-baseline="central">Qwen2.5-VL-7B-Instruct, 4-bit</text><text x="690.0" y="287.0" font-size="14" text-anchor="middle" dominant-baseline="central">crop or tiles, 1280 tokens per call</text>
+<rect x="225" y="370" width="250" height="62" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="350.0" y="384.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">PII redaction (transcript)</text><text x="350.0" y="401.0" font-size="14" text-anchor="middle" dominant-baseline="central">patterns + mBERT NER, then</text><text x="350.0" y="418.0" font-size="14" text-anchor="middle" dominant-baseline="central">quarter-name correction</text>
+<rect x="565" y="370" width="250" height="62" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="690.0" y="392.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">PII redaction (VLM output)</text><text x="690.0" y="409.5" font-size="14" text-anchor="middle" dominant-baseline="central">patterns + mBERT NER</text>
+<rect x="10" y="356" width="130" height="90" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="75.0" y="375.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Repair 1</text><text x="75.0" y="392.5" font-size="14" text-anchor="middle" dominant-baseline="central">confirm transcript;</text><text x="75.0" y="409.5" font-size="14" text-anchor="middle" dominant-baseline="central">2 low turns in</text><text x="75.0" y="426.5" font-size="14" text-anchor="middle" dominant-baseline="central">a row: buttons</text>
+<rect x="900" y="101" width="130" height="80" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="965.0" y="115.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Repair 2</text><text x="965.0" y="132.5" font-size="14" text-anchor="middle" dominant-baseline="central">ask for a new</text><text x="965.0" y="149.5" font-size="14" text-anchor="middle" dominant-baseline="central">photo or for</text><text x="965.0" y="166.5" font-size="14" text-anchor="middle" dominant-baseline="central">a chart</text>
+<rect x="225" y="490" width="590" height="66" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="520.0" y="506.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Input rail (before the LLM answer step)</text><text x="520.0" y="523.0" font-size="14" text-anchor="middle" dominant-baseline="central">1. text patterns   2. LLM label</text><text x="520.0" y="540.0" font-size="14" text-anchor="middle" dominant-baseline="central">injection, off-topic, text hidden in the image</text>
+<rect x="10" y="498" width="130" height="50" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="75.0" y="514.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Refusal</text><text x="75.0" y="531.5" font-size="14" text-anchor="middle" dominant-baseline="central">no tool call</text>
+<rect x="345" y="615" width="350" height="88" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="520.0" y="633.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">LLM: ReAct loop and dialogue state</text><text x="520.0" y="650.5" font-size="14" text-anchor="middle" dominant-baseline="central">Qwen2.5-7B-Instruct, 4-bit</text><text x="520.0" y="667.5" font-size="14" text-anchor="middle" dominant-baseline="central">Language: processes Hindi and English directly,</text><text x="520.0" y="684.5" font-size="14" text-anchor="middle" dominant-baseline="central">no translation step</text>
+<rect x="10" y="623" width="240" height="72" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="130.0" y="642.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Tool check</text><text x="130.0" y="659.0" font-size="14" text-anchor="middle" dominant-baseline="central">Pydantic validation, 5 s timeout,</text><text x="130.0" y="676.0" font-size="14" text-anchor="middle" dominant-baseline="central">repeat and failure limits</text>
+<rect x="10" y="765" width="95" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="57.5" y="781.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">compute</text><text x="57.5" y="798.5" font-size="14" text-anchor="middle" dominant-baseline="central">arithmetic</text>
+<rect x="118" y="765" width="110" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="173.0" y="781.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">fetch_kpi</text><text x="173.0" y="798.5" font-size="14" text-anchor="middle" dominant-baseline="central">kpi.json</text>
+<rect x="250" y="765" width="140" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="320.0" y="781.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">export_summary</text><text x="320.0" y="798.5" font-size="14" text-anchor="middle" dominant-baseline="central">writes no file</text>
+<rect x="10" y="865" width="220" height="58" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="120.0" y="885.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">PII redaction (tool output)</text><text x="120.0" y="902.5" font-size="14" text-anchor="middle" dominant-baseline="central">results and errors</text>
+<rect x="250" y="850" width="140" height="56" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="320.0" y="861.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">User confirmation</text><text x="320.0" y="878.0" font-size="14" text-anchor="middle" dominant-baseline="central">Confirm click, then</text><text x="320.0" y="895.0" font-size="14" text-anchor="middle" dominant-baseline="central">export file</text>
+<rect x="480" y="780" width="320" height="70" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="640.0" y="798.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Output rail (after the LLM)</text><text x="640.0" y="815.0" font-size="14" text-anchor="middle" dominant-baseline="central">citations, evidence match,</text><text x="640.0" y="832.0" font-size="14" text-anchor="middle" dominant-baseline="central">reply language, instruction leak</text>
+<rect x="875" y="780" width="155" height="70" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="952.5" y="798.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Repair 3</text><text x="952.5" y="815.0" font-size="14" text-anchor="middle" dominant-baseline="central">ask which value</text><text x="952.5" y="832.0" font-size="14" text-anchor="middle" dominant-baseline="central">or chart</text>
+<rect x="440" y="920" width="205" height="92" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="542.5" y="940.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Screen</text><text x="542.5" y="957.5" font-size="14" text-anchor="middle" dominant-baseline="central">mode chosen from context:</text><text x="542.5" y="974.5" font-size="14" text-anchor="middle" dominant-baseline="central">marked chart, table, record,</text><text x="542.5" y="991.5" font-size="14" text-anchor="middle" dominant-baseline="central">confirm, buttons, message</text>
+<rect x="660" y="920" width="205" height="92" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="762.5" y="940.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">TTS, 2 sentences maximum</text><text x="762.5" y="957.5" font-size="14" text-anchor="middle" dominant-baseline="central">Language: spoken here.</text><text x="762.5" y="974.5" font-size="14" text-anchor="middle" dominant-baseline="central">Hindi: MMS-TTS hin, 36M</text><text x="762.5" y="991.5" font-size="14" text-anchor="middle" dominant-baseline="central">English: Kokoro-82M</text>
+<rect x="885" y="920" width="145" height="92" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="957.5" y="949.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">JSON trace log</text><text x="957.5" y="966.0" font-size="14" text-anchor="middle" dominant-baseline="central">PII redaction</text><text x="957.5" y="983.0" font-size="14" text-anchor="middle" dominant-baseline="central">before save</text>
+<rect x="480" y="1066" width="345" height="46" rx="22" fill="#ffffff" stroke="#444444" stroke-width="1.5"/>
+<text x="652.5" y="1080.5" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">User</text><text x="652.5" y="1097.5" font-size="14" text-anchor="middle" dominant-baseline="central">hears the gist, sees the details</text>
+<rect x="10" y="975" width="390" height="137" rx="5" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+<text x="205.0" y="1001.0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="bold">Pipeline style</text><text x="205.0" y="1018.0" font-size="14" text-anchor="middle" dominant-baseline="central">Speech in: cascaded (VAD, ASR, text)</text><text x="205.0" y="1035.0" font-size="14" text-anchor="middle" dominant-baseline="central">Image: cascaded (triage, VLM, text values)</text><text x="205.0" y="1052.0" font-size="14" text-anchor="middle" dominant-baseline="central">Speech out: cascaded (text, TTS)</text><text x="205.0" y="1069.0" font-size="14" text-anchor="middle" dominant-baseline="central">Blue: model or output. Red: guardrail.</text><text x="205.0" y="1086.0" font-size="14" text-anchor="middle" dominant-baseline="central">Yellow: repair. Green: tool. Dashed: control returns.</text>
+</svg>

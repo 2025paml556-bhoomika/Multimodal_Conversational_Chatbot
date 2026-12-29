@@ -5,7 +5,7 @@ Usage:
     python scripts/test_tts_en.py --voices af_heart am_michael --text "Q3 revenue is 90."
 
 Output: outputs/tts_en_kokoro_<voice>_<raw|normalized>.wav
-Notebook output: outputs/slice3_en_reply.wav (Stage 6 of ChartTalk.ipynb)
+Notebook output: outputs/english_reply.wav (Stage 6 of ChartTalk.ipynb)
 """
 
 import argparse
@@ -91,7 +91,7 @@ def main() -> None:
             print(f"  phonemes: {phonemes}")
             print(f"  saved: {path}")
 
-    notebook_wav = OUTPUTS / "slice3_en_reply.wav"
+    notebook_wav = OUTPUTS / "english_reply.wav"
     print(f"\nnotebook output: {notebook_wav if notebook_wav.is_file() else 'not found. Run the notebook Stage 6 cell.'}")
 
 

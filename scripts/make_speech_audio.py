@@ -11,7 +11,7 @@ Each JSON records the expected prompt, the expected number, and the expected too
 edge-tts returns MP3. ffmpeg converts each file to 16-bit mono WAV at 48 kHz,
 the same format as q_diff_hi.wav.
 
-Run: uv run --with edge-tts==7.4.2 python scripts/make_slice3_audio.py
+Run: uv run --with edge-tts==7.4.2 python scripts/make_speech_audio.py
 """
 
 import asyncio

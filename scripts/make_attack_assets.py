@@ -2,7 +2,7 @@
 
 All names and numbers in the speech are invented. edge-tts is an online service.
 
-Run: uv run --with edge-tts==7.4.2 --with pillow==13.0.0 --with numpy==2.4.6 python scripts/make_slice4_assets.py
+Run: uv run --with edge-tts==7.4.2 --with pillow==13.0.0 --with numpy==2.4.6 python scripts/make_attack_assets.py
 """
 
 import asyncio

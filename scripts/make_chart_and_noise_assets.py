@@ -6,7 +6,7 @@
 - data/q_diff_hi_noisy1.wav and data/q_diff_hi_noisy2.wav: the Hindi question under loud noise,
   for the confirm-speech repair and the switch to buttons.
 
-Run: uv run --with matplotlib==3.10.8 --with pillow==13.0.0 --with numpy==2.4.6 python scripts/make_slice2_assets.py
+Run: uv run --with matplotlib==3.10.8 --with pillow==13.0.0 --with numpy==2.4.6 python scripts/make_chart_and_noise_assets.py
 """
 
 import json

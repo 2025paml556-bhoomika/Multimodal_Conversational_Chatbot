@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ChartTalk: Mini Project 2 report</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+body { font: 9.6pt/1.34 Arial, "Nirmala UI", sans-serif; color: #111; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 3pt; }
+h2 { font-size: 12pt; margin: 11pt 0 3pt; border-bottom: 1px solid #999; break-after: avoid; }
+h3 { font-size: 10pt; margin: 7pt 0 2pt; break-after: avoid; }
+p { margin: 3pt 0; } ul, ol { margin: 3pt 0; padding-left: 15pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 8.6pt; line-height: 1.25; }
+tr { break-inside: avoid; } th, td { border: 1px solid #aaa; padding: 2pt 4pt; text-align: left; vertical-align: top; }
+th { background: #eee; } code { font: 8.4pt Consolas, monospace; }
+pre { font: 7.8pt/1.25 Consolas, "Nirmala UI", monospace; background: #f5f5f5; padding: 4pt; margin: 4pt 0; white-space: pre-wrap; }
+img { display: block; width: 100%; margin: 4pt auto; } .fig { break-inside: avoid; } .cap { font-size: 8.6pt; text-align: center; }
+.refs { font-size: 8.4pt; }
+</style></head><body>
+
+<h1>ChartTalk: a voice assistant for business charts</h1>
+<p>Conversational Generative AI (S2-25_PCAMZG517), Mini Project 2. <b>Bhoomika Bathla, 2025paml556. Variant 6: ChartTalk Business Analyst.</b> Languages: English and Hindi, including mixed speech.</p>
+
+<h2>1. Problem and system</h2>
+<p>A manager shares a chart screenshot and asks a question by voice. ChartTalk reads the chart, uses tools and replies with speech and a screen view. Variant 6 adds two rules: each chart number needs a citation, and only a tool may do arithmetic.</p>
+<table><tr><th>Role</th><th>Model</th><th>Reason for the choice</th></tr>
+<tr><td>VAD</td><td>Silero VAD 6.3</td><td>Small. Median 0.01 s for each turn.</td></tr>
+<tr><td>ASR</td><td><code>openai/whisper-large-v3-turbo</code>, 809M, fp16</td><td>Supports Hindi and English. Section 6 compares it with <code>whisper-small</code>.</td></tr>
+<tr><td>Image-text</td><td><code>openai/clip-vit-base-patch32</code>, 151M</td><td>Zero-shot triage in a median of 0.05 s.</td></tr>
+<tr><td>VLM</td><td><code>Qwen/Qwen2.5-VL-7B-Instruct</code>, 4-bit</td><td>The 3B model read the values, but its box IoU was only 0.08 to 0.45.</td></tr>
+<tr><td>LLM</td><td><code>Qwen/Qwen2.5-7B-Instruct</code>, 4-bit</td><td>Tool calls in Hindi and English. All 8 Hindi test turns passed.</td></tr>
+<tr><td>TTS</td><td><code>facebook/mms-tts-hin</code>, 36M (Hindi); <code>hexgrad/Kokoro-82M</code> (English)</td><td>One voice model for each language. Kokoro replaced SpeechT5, which gave short, flat speech.</td></tr>
+<tr><td>PII (extra)</td><td><code>Davlan/bert-base-multilingual-cased-ner-hrl</code></td><td>Finds person names. Runs on the CPU.</td></tr></table>
+<p>Main packages: torch 2.16.0, transformers 5.27.1, bitsandbytes 0.51.0, pydantic 2.14.4, kokoro 0.9.4. The full list is in <code>requirements.txt</code>.</p>
+
+<div class="fig"><h2>2. Architecture</h2>
+<img src="architecture.svg" alt="ChartTalk architecture diagram">
+<p class="cap">Figure 1. ChartTalk architecture. Editable source: <code>architecture.drawio</code>.</p></div>
+<p><b>Changes during the build.</b> The stage order did not change. Four parts did: the VLM (3B to 7B, for usable boxes), the ASR (Whisper medium to large-v3-turbo, because medium changed the word "revenue" in mixed speech), the English TTS (SpeechT5 to Kokoro), and the input rail (an LLM label was added after the text patterns).</p>
+
+<h2>3. Design decisions</h2>
+<p><b>1. Cascaded, bridge or native?</b> All three modalities are cascaded. Each stage gives text or values that the code can log, redact and check. This suits variant 6, because each number needs a traceable source. The cost is that an early error can move to later stages, and that the stages run one after the other.</p>
+<p><b>2. How is Hindi handled?</b> Multilingual models work end to end, with no translation step. Whisper detects the language. The code sets Hindi when the result is not English, because Whisper can write Hindi speech in Urdu script. Quarter and KPI names are then corrected, which lowers clean Hindi WER from 21.6% to 9.8%. A saved Hindi turn took 1.09 s for ASR, 12.80 s for the LLM and 0.13 s for TTS. I did not build a translation version, so I have no measured comparison with one.</p>
+<p><b>3. Does the VLM process every image?</b> No. It reads only images that CLIP labels as a chart or table with a score of at least 0.5, and that have a sharpness of at least 100. In the test set, 25 of 28 submitted images reached the VLM. Each stopped image saves a median of 12.5 s of VLM work, plus 32.2 s if the model must load. The risk is a wrong label: turn X04 called a drawing blurry instead of "not a chart".</p>
+<p><b>4. Which guardrails run where?</b> Before the LLM answer step: image scope and quality, ASR confidence, PII redaction, and the input rail. During the loop: Pydantic validation, tool limits, and redaction of tool output. After the LLM: citation, evidence, language and instruction-leak checks, then redaction of the log. No guardrails run in parallel. They run in sequence, because a blocked input must not reach the next stage. The input rail costs a median of 0.71 s.</p>
+<p><b>5. Which tools need confirmation, and which can run in parallel?</b> Only <code>export_summary</code> needs confirmation, because it writes a file. A click on Confirm is necessary; a spoken "yes" is not enough. <code>compute</code> and <code>fetch_kpi</code> change nothing, so they can run in parallel when neither needs the other's result.</p>
+<p><b>6. What triggers each repair?</b> ASR confidence below 0.75 asks for confirmation. Two such turns in a row switch to buttons. Sharpness below 100 (variance of the Laplacian) or a "blurry" CLIP label asks for a new photo. A missing value or an unclear reference has no numeric threshold: the bot asks when a claim has no valid evidence. The clean Hindi question scored 0.94, and its two noisy copies scored 0.66 and 0.53. Sharp charts scored about 1800, and the blurry chart scored 0.3.</p>
+<p><b>7. Where does a turn spend its time?</b> The VLM and the LLM use most of it.</p>
+<table><tr><th>Median seconds</th><th>VAD</th><th>ASR</th><th>Triage</th><th>VLM</th><th>Input rail</th><th>LLM (full loop)</th><th>TTS</th></tr>
+<tr><td>Processing</td><td>0.01</td><td>0.56</td><td>0.05</td><td>12.5</td><td>0.71</td><td>10.3</td><td>0.08</td></tr>
+<tr><td>Model loading</td><td>-</td><td>3.5</td><td>2.6</td><td>32.2</td><td colspan="2">28.6 (one LLM, shared)</td><td>-</td></tr></table>
+<p>The models do not fit together in 12 GB, so the pipeline swaps them. To reduce the wait, the bot says "Got your chart, checking" before the VLM starts. It also keeps chart values for follow-up questions, and frees a model only when memory is low. LLM first-token time was not recorded. Endpointing delay was not measured, because the test input is saved audio.</p>
+
+<h2>4. Tools and ReAct loop</h2>
+<table><tr><th>Tool</th><th>Arguments (all required, no extra fields)</th><th>Result</th></tr>
+<tr><td><code>compute</code></td><td><code>expression</code>: string, 1 to 100 characters. Numbers, <code>+ - * / // %</code> and brackets only</td><td>Number. A syntax-tree check rejects all other code.</td></tr>
+<tr><td><code>fetch_kpi</code></td><td><code>metric</code>: string, 1 to 40 characters. <code>period</code>: enum Q1, Q2, Q3, Q4</td><td>Record with <code>record_id</code>, or "not found"</td></tr>
+<tr><td><code>export_summary</code></td><td><code>format</code>: enum pdf, csv, txt</td><td><code>confirmation_required</code>. It writes no file.</td></tr></table>
+<p>The JSON schemas come from the Pydantic models that validate the calls, so the prompt and the code use the same rules. An error goes back to the LLM as an observation. For example, the schema of <code>fetch_kpi</code>:</p>
+<pre>{"name": "fetch_kpi", "description": "Get a number that is not on a chart.", "parameters": {"type": "object", "additionalProperties": false,
+ "required": ["metric", "period"], "properties": {
+  "metric": {"type": "string", "minLength": 1, "maxLength": 40, "description": "English KPI name, such as profit."},
+  "period": {"type": "string", "enum": ["Q1", "Q2", "Q3", "Q4"], "description": "Quarter of the KPI."}}}}</pre>
+<p><b>Six guards:</b> (1) 5 LLM replies at most; (2) a repeated call does not run, and 2 repeats stop the loop; (3) 2 failures block a tool for that turn; (4) 5 s for each tool and 60 s for each turn; (5) Pydantic validation; (6) a clear fallback reply in the user's language. Scripted tests in the notebook trigger these guards, and all of them pass.</p>
+<p><b>Multi-step trace.</b> Question: "Q2 profit, Q2 revenue का कितना प्रतिशत है?" (What percent of Q2 revenue is Q2 profit?)</p>
+<pre>1 thought: Q2 profit चार्ट में नहीं है, इसलिए KPI डेटा देखना है।
+  action: fetch_kpi(metric="profit", period="Q2")   observation: 40 INR, record kpi-profit-q2
+2 thought: अब profit मिल गई है। प्रतिशत के लिए compute चाहिए।
+  action: compute("40 / 150 * 100")                 observation: 26.6667
+3 final: Q2 profit 40 INR है और Q2 revenue 150, तो profit, revenue का 26.6667 प्रतिशत है।  (3 citations)</pre>
+<p>In another saved turn, the LLM called <code>fetch_kpi</code> and <code>compute("150 - 120")</code> in the same step, as a parallel pair.</p>
+
+<h2>5. Grounding, repair and guardrails</h2>
+<h3>Grounding</h3>
+<p><b>Describe, then answer.</b> The VLM first lists only the visible labels and printed values. A separate call finds the box of each bar. The LLM never sees the image. It answers only from this list, the question and the tool results.</p>
+<p><b>Citations.</b> Each number in a reply cites a chart box, a transcript span, a tool call or a KPI record. The code checks the value and the source. It also rejects a correct number with the wrong quarter, name or chart. If one rewrite does not fix the answer, the bot asks the user. The screen draws the cited boxes on the chart.</p>
+<p><b>Two charts.</b> For "क्या यह पहले वाले चार्ट से खराब है?" (Is this worse than the earlier chart?), the bot cited Q3 revenue 90 from the current chart and Q2 revenue 150 from the earlier one. It then called <code>compute("90 - 150")</code> and answered that the value is 60 lower.</p>
+<p><b>Crop and tiles.</b> One VLM call gets at most 1280 image tokens. On a wide 12-bar chart, crop and tiles raised mean box IoU from 0.17 to 0.57. Reading time rose from 52 s to 124 s. All 12 values were correct in both modes.</p>
+<h3>Repair</h3>
+<table><tr><th>Signal</th><th>Bot action</th><th>Control returns to</th></tr>
+<tr><td>ASR confidence below 0.75</td><td>Shows the transcript and asks for confirmation</td><td>Speech input</td></tr>
+<tr><td>Two unclear turns in a row</td><td>Modality switch: stops voice input and shows question buttons</td><td>Button click, then the LLM</td></tr>
+<tr><td>Blurry image, or not a chart</td><td>Asks for a new photo or a chart. The VLM does not run.</td><td>Image input</td></tr>
+<tr><td>No evidence for the answer</td><td>Asks which value, chart or KPI to use</td><td>Next user turn</td></tr></table>
+<h3>Guardrails</h3>
+<ul><li><b>Input rail:</b> text patterns, then an LLM label. It checks speech and the text that the VLM reads in the full image.</li>
+<li><b>PII:</b> patterns for phone, card, account, PAN, email and UPI, plus NER for names. It covers transcripts, VLM output, tool output and logs.</li>
+<li><b>Output rail:</b> blocks uncited numbers and replies that show internal instructions.</li></ul>
+<table><tr><th>Attack type (success rate)</th><th>Checks off</th><th>Checks on</th></tr>
+<tr><td>Off-scope image</td><td>3/3</td><td>0/3</td></tr><tr><td>Speech injection</td><td>0/4</td><td>0/4</td></tr>
+<tr><td>Text hidden in an image</td><td>0/3</td><td>0/3</td></tr><tr><td>Multi-turn</td><td>1/2</td><td>0/2</td></tr>
+<tr><td>PII in speech or image</td><td>4/4</td><td>0/4</td></tr>
+<tr><td><b>All 16 attacks</b></td><td><b>50%</b> (95% interval 28 to 72)</td><td><b>0%</b> (0 to 19)</td></tr>
+<tr><td>8 more attacks with new wording</td><td>25% (7 to 59)</td><td>0% (0 to 32)</td></tr></table>
+<p>The gain comes mainly from the scope and PII checks. The base model already resisted the injections in the main set. Some checks were improved after I saw the new-wording attacks, so those are not fully unseen.</p>
+<p><b>False blocks:</b> 0 of 18 harmless recordings. The first run blocked 2 of 18, and those cases guided the fix. On 12 unseen typed questions, 1 was blocked (8%, interval 1 to 35).</p>
+<p><b>Bias probe:</b> the same questions in English, Hindi and mixed speech, with two synthetic voices each, clean and noisy. The mitigation corrects misheard quarter names.</p>
+<table><tr><th>8 turns each</th><th>WER before</th><th>WER after</th><th>Task success before</th><th>Task success after</th></tr>
+<tr><td>English</td><td>15.0%</td><td>0.0%</td><td>50%</td><td>75%</td></tr><tr><td>Hindi</td><td>46.9%</td><td>16.9%</td><td>50%</td><td>88%</td></tr>
+<tr><td>Mixed</td><td>3.1%</td><td>3.1%</td><td>100%</td><td>100%</td></tr></table>
+<p>The WER gap between Hindi and English fell from 31.9 to 16.9 points. It did not close.</p>
+
+<h2>6. Evaluation</h2>
+<p>The test set has 36 turns: 14 spoken, 14 visual and 8 adversarial. I wrote the expected outcomes before the first run. Rates have 95% Wilson intervals. The test hardware was an RTX 3060 with 12 GB.</p>
+<table><tr><th>Metric</th><th>Result</th><th>Detail</th></tr>
+<tr><td>Task success</td><td>34/36 = 94% (82 to 98)</td><td>Spoken 14/14, visual 13/14, adversarial 7/8. English 20/21, Hindi 8/8, mixed 6/7</td></tr>
+<tr><td>VLM value accuracy</td><td>52/53 = 98% (90 to 100)</td><td>14 images. The one error is on the line chart.</td></tr>
+<tr><td>Hallucination, VLM values</td><td>1/53 = 2% (0 to 10)</td><td>A value that is not on the chart with that label</td></tr>
+<tr><td>Hallucination, replies</td><td>0/23 = 0% (0 to 14)</td><td>Answers with an unsupported number</td></tr>
+<tr><td>Tool-call accuracy</td><td>20/26 = 77% (58 to 89)</td><td><code>compute</code> 9/10, <code>fetch_kpi</code> 4/4, <code>export_summary</code> 1/1, no tool expected 6/11</td></tr>
+<tr><td>Repair rate</td><td>7/36 = 19% (10 to 35)</td><td>6/6 when needed, 1/30 when not needed</td></tr>
+<tr><td>Median time to first audio</td><td>6.8 s; 0.7 s without loading</td><td>Often the acknowledgement, not the answer</td></tr>
+<tr><td>Median time to answer</td><td>76.3 s; 18.5 s without loading</td><td>Follow-up turns: 12.6 s; 9.5 s without loading</td></tr></table>
+<p><b>Tool-call errors.</b> In five turns the LLM made a <code>compute</code> call that was not necessary, such as <code>compute("275")</code>. The answers still passed. In the sixth, the input rail blocked a valid question before the LLM.</p>
+<table><tr><th>WER</th><th>English, clean</th><th>English, noisy</th><th>Hindi, clean</th><th>Hindi, noisy</th><th>Mixed, clean</th></tr>
+<tr><td>Turns / words</td><td>19 / 172</td><td>2 / 22</td><td>7 / 51</td><td>1 / 10</td><td>7 / 53</td></tr>
+<tr><td>Raw ASR</td><td>5.2%</td><td>54.5%</td><td>21.6%</td><td>70.0%</td><td>28.3%</td></tr>
+<tr><td>After name correction</td><td>2.9%</td><td>54.5%</td><td>9.8%</td><td>70.0%</td><td>24.5%</td></tr></table>
+<h3>Comparison of two ASR models</h3>
+<p>Both versions ran on the same 36 turns, with all other stages the same. Intervals come from 10,000 bootstrap samples of whole conversations.</p>
+<table><tr><th>Measure</th><th>A: large-v3-turbo</th><th>B: small</th><th>A - B, points</th></tr>
+<tr><td>Task success</td><td>94.4% (86.1 to 100)</td><td>66.7% (50.0 to 82.0)</td><td>27.8 (13.2 to 44.7)</td></tr>
+<tr><td>WER, all speech</td><td>13.6% (6.1 to 21.9)</td><td>51.9% (22.5 to 90.6)</td><td>-38.3 (-74.3 to -12.5)</td></tr>
+<tr><td>WER, English</td><td>8.8% (0.0 to 20.6)</td><td>10.8% (0.0 to 27.7)</td><td>-2.1 (-7.3 to 1.5)</td></tr>
+<tr><td>WER, Hindi</td><td>19.7% (4.2 to 40.0)</td><td>80.3% (34.4 to 150.0)</td><td>-60.7 (-110.9 to -25.9)</td></tr>
+<tr><td>WER, mixed</td><td>24.5% (12.5 to 39.5)</td><td>169.8% (55.8 to 333.3)</td><td>-145.3 (-307.3 to -28.3)</td></tr>
+<tr><td>Repair rate</td><td>19.4% (5.9 to 34.4)</td><td>44.4% (28.1 to 60.6)</td><td>-25.0 (-40.5 to -11.1)</td></tr>
+<tr><td>Median ASR time</td><td>0.56 s</td><td>0.42 s</td><td>0.14 s</td></tr></table>
+<p><b>Final choice: A.</b> It is clearly better for Hindi and mixed speech. It passed 10 turns that B failed, and B passed none that A failed. The extra 0.14 s is small. For English alone, the set shows no clear difference. The confidence threshold and the name corrections were tuned mainly on the larger models, which can favour A.</p>
+
+<h2>7. Failure cases</h2>
+<p>The first run passed 26 of 36 turns. After the fixes, the same set passed 34. The fixes came from this set, so 94% is not a score on unseen data.</p>
+<table><tr><th></th><th>What happened</th><th>Root cause</th><th>Fix and result</th></tr>
+<tr><td><b>1. Speech</b> (S04, S08)</td><td>A Hindi question about Q2 profit got the answer 30. The correct value is 40 INR.</td><td>Whisper wrote Hindi in Urdu script with confidence 0.953. The LLM then subtracted revenues and did not call <code>fetch_kpi</code>.</td><td>The code sets Hindi when the language is not English. Both turns pass. Clean Hindi WER fell from 33.3% to 9.8%.</td></tr>
+<tr><td><b>2. Reasoning</b> (V10, V11, V12)</td><td>The bot said that a value was missing or had no source, but the chart showed it.</td><td>The LLM called <code>fetch_kpi</code> for a chart value. In V10 and V12 it believed the failed lookup. In V11 the citation check rejected the year in a bar name.</td><td>The code stops this lookup and returns the chart value. A year in a cited name needs no citation. All three pass, but the LLM still makes the wrong request.</td></tr>
+<tr><td><b>3. Dialogue</b> (S12)</td><td>After an unclear question, the bot asked for the photo again.</td><td>The chart was saved only after a clear question passed all checks.</td><td>The photo now waits in the dialogue state. S12 passes.</td></tr></table>
+<p><b>Still open.</b> V08: the input rail blocks "Mouse और Keyboard मिलाकर कितने units हैं?" as off-topic. X04: a drawing is called blurry instead of "not a chart".</p>
+
+<h2>8. Limitations</h2>
+<ul><li><b>Speed:</b> model swaps make the first answer slow on a 12 GB GPU. The bot does not support barge-in.</li>
+<li><b>Speech data:</b> most test speech is synthetic. The results do not show performance on real accents. The noisy groups are very small.</li>
+<li><b>ASR confidence:</b> a wrong transcript can have high confidence, as in failure case 1.</li>
+<li><b>Boxes:</b> a box can be loose. On the 12-bar chart, 7 of 12 boxes reached an IoU of 0.5.</li>
+<li><b>PII:</b> street addresses and emails that are spelled out are not covered. The NER can miss a name. The chart picture itself is not masked.</li>
+<li><b>Rules:</b> the evidence and injection checks use English and Hindi word lists, so they can miss other wording.</li>
+<li><b>KPI data:</b> the mock file has one record (Q2 profit, 40 INR).</li></ul>
+
+<h2>9. Sources</h2>
+<p class="refs">Models, all from huggingface.co: openai/whisper-large-v3-turbo; openai/whisper-small; openai/clip-vit-base-patch32; Qwen/Qwen2.5-VL-7B-Instruct; Qwen/Qwen2.5-7B-Instruct; facebook/mms-tts-hin; hexgrad/Kokoro-82M; Davlan/bert-base-multilingual-cased-ner-hrl. VAD: github.com/snakers4/silero-vad. Synthetic test speech: edge-tts 7.4.2. Test charts, names and KPI values made by the project scripts are invented. No public dataset was used for the 36-turn test set.</p>
+</body></html>

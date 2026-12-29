@@ -2,6 +2,7 @@
 
 - data/large/margins_q1_q2.png: a small chart on a 3200 x 2000 plain canvas. The crop must find it.
 - data/large/margins_q3.png: the same layout with one bar, for a two-chart conversation.
+- data/large/margins_q3_blurry.png: margins_q3.png with a strong blur, for the new-photo repair in the demo.
 - data/large/monthly_wide.png: a 3600 x 1400 chart with 12 bars. It stays over the token budget after the crop.
 - A truth file with the value and the pixel box of each bar, next to each image.
 
@@ -16,10 +17,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
+from PIL import Image, ImageFilter
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "large"
 DPI = 100
+BLUR_RADIUS = 8
 CANVAS = (3200, 2000)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTH_VALUES = [312, 287, 345, 398, 361, 429, 473, 456, 418, 502, 547, 589]
@@ -72,10 +74,16 @@ def on_canvas(stem: str, names: list[str], values: list[int], corner: tuple[int,
     save(stem, canvas, names, values, [[x1 + dx, y1 + dy, x2 + dx, y2 + dy] for x1, y1, x2, y2 in boxes])
 
 
+def write_blurry() -> None:
+    image = Image.open(OUT / "margins_q3.png").convert("RGB")
+    image.filter(ImageFilter.GaussianBlur(BLUR_RADIUS)).save(OUT / "margins_q3_blurry.png")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     on_canvas("margins_q1_q2", ["Q1 Revenue", "Q2 Revenue"], [210, 265], (1500, 300))
     on_canvas("margins_q3", ["Q3 Revenue"], [180], (400, 1000))
+    write_blurry()
     names = [f"{month} 2025" for month in MONTHS]
     chart, boxes = draw_chart(names, MONTH_VALUES, (3600, 1400), font=13, y_max=700)
     save("monthly_wide", chart, names, MONTH_VALUES, boxes)
