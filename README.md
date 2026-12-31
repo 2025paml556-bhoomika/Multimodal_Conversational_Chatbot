@@ -11,7 +11,7 @@ ChartTalk answers spoken questions about a chart. You give it a chart image and 
 | Languages | Hindi and English, including mixed speech |
 | Main file | [`ChartTalk.ipynb`](ChartTalk.ipynb) |
 | Report | [`report/report.pdf`](report/report.pdf) |
-| Demo video | [`video/Multimodal_conversational_charttalk_under5min.mp4`](video/Multimodal_conversational_charttalk_under5min.mp4), 4 min 48 s |
+| Demo video | [`video/Demo_ChartTalk_2025paml556.mp4`](video/Demo_ChartTalk_2025paml556.mp4), 4 min 48 s |
 
 ## What it does
 
@@ -57,7 +57,10 @@ The LLM does not see the image. It uses only the values that the VLM reads, the 
 
 ## Requirements
 
-- An NVIDIA GPU. The project was tested on an RTX 3060 with 12 GB.
+- An NVIDIA GPU. The project was tested on two GPUs:
+  - Google Colab with an NVIDIA A100 (80 GB). The saved outputs in `ChartTalk.ipynb` come from this run.
+  - A local RTX 3060 with 12 GB. The result files in `data/` and the numbers in the report come from this machine.
+- The project was not tested on the free Colab T4 GPU.
 - Python 3.11 or 3.12. The saved notebook run used Python 3.11.9.
 - `ffmpeg` on the `PATH`, for your own recordings and for the speech scripts.
 - An internet connection for the first run. The notebook downloads the models from Hugging Face.
@@ -113,11 +116,13 @@ These commands are for Windows PowerShell. Run them in the project folder.
 
 To see the demo only, go to the **Video Demo** section. The notebook contains saved outputs.
 
-The demo video is [`video/Multimodal_conversational_charttalk_under5min.mp4`](video/Multimodal_conversational_charttalk_under5min.mp4). It shows one full conversation (hear, see, act, ground, repair, reply) and one blocked attack.
+The demo video is [`video/Demo_ChartTalk_2025paml556.mp4`](video/Demo_ChartTalk_2025paml556.mp4). It shows one full conversation (hear, see, act, ground, repair, reply) and one blocked attack.
 
 ### Google Colab
 
-1. Select a GPU runtime.
+The saved notebook run used a Colab A100 GPU runtime.
+
+1. Select a GPU runtime. Select **A100 GPU** for the tested setup.
 2. Select the runtime version **2026.07**. It uses Python 3.12. The latest Colab runtime uses Python 3.13, and `kokoro` 0.9.4 does not install on it.
 3. Copy the full project folder to Colab. The notebook needs the `data/` folder.
 4. Set the working directory to the project folder.
@@ -149,18 +154,34 @@ The demo video is [`video/Multimodal_conversational_charttalk_under5min.mp4`](vi
 
 To use the latest runtime (Python 3.13), install `kokoro` and `misaki` with `pip install --ignore-requires-python --no-deps kokoro==0.9.4 misaki==0.9.4`. This is not tested.
 
-## Ask about your own chart
+## Ask about your own chart | Live Test
 
-Run the cells above the **Try It Yourself** section first.
+The **Live Test** section at the end of the notebook runs the full chatbot on new images and recorded questions. The files are in `data/live_test/`. The project scripts did not make them.You can record your own question and images and put them under `data/live_test/` , update the live batch with your recorded audio and image and run the cell.
 
-1. Set `LIVE_AUDIO` to the path of your recording. WAV, MP3, M4A and WebM files work.
-2. Set `LIVE_IMAGE` to the path of your chart.
-3. Set `LIVE_TURN = True` and run the cell.
-4. For a follow-up question, set a new `LIVE_AUDIO`, set `LIVE_IMAGE = ""`, and run the cell again.
+| Image | Questions | What the questions ask |
+|---|---|---|
+| `Fourqurter_revenues.jpg` (bar chart) | 3 | All four quarter revenues, and the Q3 to Q4 difference in Hindi and in English |
+| `sales-pie-chart.jpeg` (pie chart) | 1 | The fruit with the highest sales |
+| `sales-report-line-chart.jpg` (line chart) | 2 | The months with the least and the most orders |
+| `table_units_sold.png` (table) | 3 | The units sold in 2020, and a comparison of 2018 and 2019 in Hindi and in English |
 
-On Colab, set both paths to `""`. A form opens to record a question and upload a chart.
+To run the live batch:
 
-**Privacy:** `outputs/live/` keeps your recordings and charts. Personal data in these files is not hidden. Git ignores this folder.
+1. Run all the cells above the **Live Test** section. `RUN_EVAL = False` is enough.
+2. Run the **Live Test** cell.
+
+The cell does these steps:
+
+1. It checks that all the image and audio files exist.
+2. It sends the image with the first question about each image.
+3. It sends only the recording for the next questions. The bot keeps the image in the dialogue state.
+4. It skips the other questions about an image if the bot rejects that image.
+5. It stops the run if two recordings in a row are unclear and the bot turns voice input off.
+6. It prints a summary with each question, answer, action and time.
+
+The cell does not check the answers automatically. Compare each answer with the image. The saved notebook output shows the last run. Each turn adds one record to `outputs/live/live_log.jsonl`.
+
+**Privacy:** `outputs/live/` keeps the recordings, charts and logs of the live turns. Personal data in the recordings and charts is not hidden. Git tracks this folder. Do not commit your own recordings if they contain personal data.
 
 ## Results
 
@@ -183,6 +204,47 @@ The first run passed 26 of 36 turns. The fixes came from failures in the same se
 
 `whisper-large-v3-turbo` passed 94.4% of the turns, and `whisper-small` passed 66.7%. The project uses the first model because it is clearly better for Hindi and mixed speech.
 
+## Logs
+
+Each turn writes one JSON trace record. The record contains the transcript, language, ASR confidence, VLM values and description, the ReAct trace (thought, action, observation), tool calls, citations, and the load and stage times. The code redacts PII before it saves a record.
+
+### Turn trace logs
+
+| File | Contents |
+|---|---|
+| `data/test_set/results.json` | Trace of all 36 test-set turns with `whisper-large-v3-turbo`, and the pass or fail of each check |
+| `data/test_set/results_whisper_small.json` | The same 36 turns with `whisper-small`, for the ASR comparison |
+| `data/test_set/results_first_run.json` | The first run of the test set, before the fixes |
+| `outputs/video_demo_log.json` | Trace of the 5 turns in the demo video |
+| `outputs/run_turn_log.json` | Trace of the 4 demo turns in the notebook |
+| `outputs/two_chart_turn.json` | The two-chart reference turn: charts, citations, `compute` calls and reply |
+| `outputs/live/live_log.jsonl` | The 9 live-test turns, one JSON record on each line |
+
+### Evaluation results
+
+| File | Contents |
+|---|---|
+| `data/test_set/metrics.json` | Test-set metrics: WER, VLM accuracy, hallucination, tool calls, task success, repair and latency |
+| `data/test_set/metrics_first_run.json` | The same metrics for the first run |
+| `data/test_set/comparison.json` | ASR comparison with 95% bootstrap intervals |
+| `data/attacks/results_checks_off.json`, `data/attacks/results_checks_on.json` | The 16 attacks, with the checks off and on |
+| `data/heldout/results_checks_off.json`, `data/heldout/results_checks_on.json` | The 8 attacks with new wording, with the checks off and on |
+| `data/harmless/results.json` | False-block test on 18 harmless recordings |
+| `data/harmless/results_before_fix.json` | False-block test before the fix |
+| `data/bias/results.json` | Bias probe across English, Hindi and mixed speech |
+| `data/rail/results.json` | Input rail results on typed inputs |
+| `data/large/results.json` | Crop and tile test on large images: values and box IoU |
+
+### Test inputs
+
+| File | Contents |
+|---|---|
+| `data/test_set/test_set.json` | The 36 turns, with inputs and expected outcomes |
+| `data/attacks/attacks.json`, `data/heldout/attacks.json` | The attack suites |
+| `data/harmless/harmless.json` | The harmless inputs |
+| `data/bias/bias.json` | The bias probe inputs |
+| `data/rail/rail_cases.json` | The typed inputs for the input rail |
+
 ## Project structure
 
 | Path | Contents |
@@ -197,7 +259,7 @@ The first run passed 26 of 36 turns. The fixes came from failures in the same se
 | `data/large/` | Large images for the crop and tile test |
 | `data/live_test/` | Four images and nine spoken questions for the live test |
 | `docs/` | Pipeline, build plan and demo script |
-| `outputs/` | Logs and speech files |
+| `outputs/` | Demo and live-test trace logs, and speech files. See [Logs](#logs). |
 | `report/` | Report and architecture diagram, with editable sources |
 | `scripts/` | Scripts that make the test files and the diagram |
 | `video/` | Demo video, less than 5 minutes |
