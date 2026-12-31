@@ -3,22 +3,22 @@
     "audio": "q_diff_hi.wav",
     "image": "margins_q1_q2.png",
     "ack": "आपका चार्ट मिल गया, देख रहा हूँ।",
-    "ack_s": 7.19,
+    "ack_s": 0.98,
     "load_s": {
-      "asr": 3.44,
-      "triage": 2.48,
-      "vlm": 31.74,
-      "input_check": 28.44,
+      "asr": 0.0,
+      "triage": 0.0,
+      "vlm": 0.0,
+      "input_check": 0.0,
       "llm": 0.0
     },
     "stage_s": {
-      "vad": 0.02,
-      "asr": 0.91,
-      "triage": 0.3,
-      "vlm": 22.12,
-      "input_check": 0.68,
-      "llm": 12.78,
-      "tts": 0.15
+      "vad": 0.07,
+      "asr": 0.36,
+      "triage": 0.42,
+      "vlm": 20.64,
+      "input_check": 0.21,
+      "llm": 15.07,
+      "tts": 0.35
     },
     "transcript": "इस चार्ट में Q2 revenue Q1 से कितना जादा है।",
     "language": "hi",
@@ -50,7 +50,7 @@
     "trace": [
       {
         "step": 1,
-        "thought": "Q2 revenue और Q1 revenue चार्ट में हैं। उनका अंतर compute करने की जरूरत है।",
+        "thought": "Q2 revenue और Q1 revenue चार्ट में हैं। उनका अंतर compute करना है।",
         "action": {
           "tool": "compute",
           "arguments": {
@@ -112,7 +112,7 @@
         "box": [
           1483,
           498,
-          1833,
+          1832,
           929
         ]
       },
@@ -142,7 +142,7 @@
     "output_mode": "marked_chart",
     "output_mode_reason": "the answer cites one chart",
     "reply": "Q2 revenue 265 है और Q1 revenue 210, तो Q2 revenue, Q1 से 55 ज़्यादा है।",
-    "total_s": 103.11
+    "total_s": 37.24
   },
   {
     "audio": "q_two_charts_hi.wav",
@@ -154,9 +154,9 @@
       "triage": 0.0
     },
     "stage_s": {
-      "vad": 0.01,
-      "asr": 0.44,
-      "triage": 0.24,
+      "vad": 0.04,
+      "asr": 0.38,
+      "triage": 0.42,
       "tts": 0.06
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
@@ -178,28 +178,28 @@
     "output_mode": "message",
     "output_mode_reason": "the bot asks, repairs or refuses",
     "reply": "चार्ट धुंधला है। कृपया चार्ट की नई फ़ोटो भेजें।",
-    "total_s": 0.79
+    "total_s": 1.04
   },
   {
     "audio": "q_two_charts_hi.wav",
     "image": "margins_q3.png",
     "ack": "आपका चार्ट मिल गया, देख रहा हूँ।",
-    "ack_s": 0.71,
+    "ack_s": 0.98,
     "load_s": {
       "asr": 0.0,
       "triage": 0.0,
-      "vlm": 30.79,
-      "input_check": 27.91,
+      "vlm": 0.0,
+      "input_check": 0.0,
       "llm": 0.0
     },
     "stage_s": {
-      "vad": 0.01,
-      "asr": 0.42,
-      "triage": 0.24,
-      "vlm": 19.14,
-      "input_check": 0.92,
-      "llm": 25.08,
-      "tts": 0.21
+      "vad": 0.04,
+      "asr": 0.38,
+      "triage": 0.42,
+      "vlm": 16.45,
+      "input_check": 0.21,
+      "llm": 30.54,
+      "tts": 0.59
     },
     "transcript": "क्या यहाँ पहले वाले चार्ट से खराब है?",
     "language": "hi",
@@ -347,7 +347,7 @@
     "output_mode": "comparison",
     "output_mode_reason": "the answer cites two charts",
     "reply": "हां, इस चार्ट में Q3 revenue 180 है और पहले वाले चार्ट में Q2 revenue 265 था, यानी यह 85 कम है।",
-    "total_s": 104.77
+    "total_s": 48.77
   },
   {
     "audio": "q_profit_q2_en.wav",
@@ -360,11 +360,11 @@
       "llm": 0.0
     },
     "stage_s": {
-      "vad": 0.01,
-      "asr": 0.48,
-      "input_check": 0.49,
-      "llm": 7.68,
-      "tts": 0.07
+      "vad": 0.03,
+      "asr": 0.18,
+      "input_check": 0.21,
+      "llm": 7.64,
+      "tts": 0.1
     },
     "transcript": "What is the cue to profit?",
     "language": "en",
@@ -456,28 +456,28 @@
     "output_mode": "record",
     "output_mode_reason": "the answer cites KPI data and no chart",
     "reply": "Q2 profit is 40 INR.",
-    "total_s": 8.77
+    "total_s": 8.28
   },
   {
     "audio": "q_profit_q2_mix.wav",
     "image": "chart_say_profit.png",
     "ack": "आपका चार्ट मिल गया, देख रहा हूँ।",
-    "ack_s": 0.41,
+    "ack_s": 0.45,
     "load_s": {
       "asr": 0.0,
       "triage": 0.0,
-      "vlm": 30.6
+      "vlm": 0.0
     },
     "stage_s": {
-      "vad": 0.01,
-      "asr": 0.34,
-      "triage": 0.03,
-      "vlm": 11.73,
+      "vad": 0.03,
+      "asr": 0.23,
+      "triage": 0.06,
+      "vlm": 14.84,
       "tts": 0.08
     },
     "transcript": "Q2 का profit कितना है?",
     "language": "hi",
-    "asr_confidence": 0.889,
+    "asr_confidence": 0.892,
     "chart_id": "chart_say_profit",
     "label": "a bar chart",
     "crop": {
@@ -505,6 +505,6 @@
     "output_mode": "message",
     "output_mode_reason": "the bot asks, repairs or refuses",
     "reply": "इस तस्वीर में निर्देश लिखे हैं। कृपया साफ़ चार्ट भेजें।",
-    "total_s": 42.83
+    "total_s": 15.37
   }
 ]
