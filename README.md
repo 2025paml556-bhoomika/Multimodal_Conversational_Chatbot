@@ -115,10 +115,36 @@ To see the demo only, go to the **Video Demo** section. The notebook contains sa
 ### Google Colab
 
 1. Select a GPU runtime.
-2. Copy the full project folder to Colab. The notebook needs the `data/` folder.
-3. Set the working directory to the project folder.
-4. Do setup steps 2 and 4. For step 3, install only `requirements.txt`.
-5. Restart the runtime, then run the cells.
+2. Select the runtime version **2026.07**. It uses Python 3.12. The latest Colab runtime uses Python 3.13, and `kokoro` 0.9.4 does not install on it.
+3. Copy the full project folder to Colab. The notebook needs the `data/` folder.
+4. Set the working directory to the project folder.
+5. Install the GPU build of PyTorch. Runtime 2026.07 has PyTorch 2.11.0, but the project needs 2.16.0.
+
+   ```bash
+   pip install torch==2.16.0 torchaudio==2.11.1 torchvision==0.29.2 --extra-index-url https://download.pytorch.org/whl/cu134
+   ```
+
+6. Install the other packages.
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+7. Remove the three packages from setup step 4.
+
+   ```bash
+   pip uninstall -y spacy-curated-transformers curated-transformers curated-tokenizers
+   ```
+
+8. Install `espeak-ng` if the Kokoro cell asks for it.
+
+   ```bash
+   apt-get -qq -y install espeak-ng
+   ```
+
+9. Restart the runtime, then run the cells.
+
+To use the latest runtime (Python 3.13), install `kokoro` and `misaki` with `pip install --ignore-requires-python --no-deps kokoro==0.9.4 misaki==0.9.4`. This is not tested.
 
 ## Ask about your own chart
 
