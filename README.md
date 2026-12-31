@@ -11,6 +11,7 @@ ChartTalk answers spoken questions about a chart. You give it a chart image and 
 | Languages | Hindi and English, including mixed speech |
 | Main file | [`ChartTalk.ipynb`](ChartTalk.ipynb) |
 | Report | [`report/report.pdf`](report/report.pdf) |
+| Demo video | [`video/Multimodal_conversational_charttalk_under5min.mp4`](video/Multimodal_conversational_charttalk_under5min.mp4), 4 min 48 s |
 
 ## What it does
 
@@ -112,6 +113,8 @@ These commands are for Windows PowerShell. Run them in the project folder.
 
 To see the demo only, go to the **Video Demo** section. The notebook contains saved outputs.
 
+The demo video is [`video/Multimodal_conversational_charttalk_under5min.mp4`](video/Multimodal_conversational_charttalk_under5min.mp4). It shows one full conversation (hear, see, act, ground, repair, reply) and one blocked attack.
+
 ### Google Colab
 
 1. Select a GPU runtime.
@@ -197,6 +200,7 @@ The first run passed 26 of 36 turns. The fixes came from failures in the same se
 | `outputs/` | Logs and speech files |
 | `report/` | Report and architecture diagram, with editable sources |
 | `scripts/` | Scripts that make the test files and the diagram |
+| `video/` | Demo video, less than 5 minutes |
 
 You do not have to run the scripts, because the test files are in `data/`. The start of most scripts gives the run command.
 
